@@ -427,9 +427,18 @@ form.addEventListener("submit",async e=>{
  try{
   const result=mode==="signup"?await auth.signUp.email({email,password,name:document.getElementById("authName").value.trim()||email.split("@")[0]}):await auth.signIn.email({email,password});
   if(result?.error)throw new Error(result.error.message||"Authentication failed.");
-  const check=await auth.getSession(),session=check?.data?.session||check?.data;
-  if(session?.user){hideGate();location.reload()}else if(mode==="signup"){setMode("signin");showError("Account created. Please sign in with your new credentials.")}else{throw new Error("Sign-in did not create a session. Please check your credentials and try again.")}
- }catch(e){showError(e?.message||"Unable to sign in. Please try again.")}finally{submit.disabled=false;submit.textContent=mode==="signup"?"Create account":"Sign in securely"}
+  if(result?.data?.redirect===true){return}
+  if(result?.data?.user||result?.data?.session||mode==="signin"){
+   hideGate();
+   location.reload();
+   return;
+  }
+  const check=await auth.getSession();
+  if(check?.error)throw new Error(check.error.message||"Could not verify your session.");
+  const session=check?.data?.session||check?.data;
+  if(session?.user){hideGate();location.reload()}
+  else{setMode("signin");showError("Your account was created, but no active session was returned. Please sign in with the same email and password.")}
+ }catch(e){const message=e?.message||e?.cause?.message||"Unable to sign in. Please try again.";showError(message)}finally{submit.disabled=false;submit.textContent=mode==="signup"?"Create account":"Sign in securely"}
 });
 document.getElementById("authToggle").onclick=()=>setMode("signup");
 document.getElementById("logoutBtn")?.addEventListener("click",async()=>{try{await auth.signOut()}finally{showGate();setMode("signin")}});
