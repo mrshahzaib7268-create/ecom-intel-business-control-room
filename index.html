@@ -255,7 +255,48 @@ tbody tr:nth-child(even){background:#14212b!important}tbody tr:hover{background:
 .uploadzone{background:#111f29!important;border-color:#3a5b64!important;color:#c4d9df!important}
 .footer{color:#8295a4!important}
 
-</style></head><body><aside class="side" id="side"><div class="logo">ECOM INTEL<small>BUSINESS CONTROL ROOM</small></div><div class="section">OPERATIONS</div><nav class="nav"><button class="active" data-p="overview">▦ &nbsp; Executive Overview</button><button data-p="daily">▤ &nbsp; Date-wise Performance</button><button data-p="city">⌖ &nbsp; City-wise Performance</button><button data-p="courier">⇄ &nbsp; Courier Scorecard</button><button data-p="leadtime">◷ &nbsp; Delivery Lead Time</button><button data-p="ageing">◷ &nbsp; Pending & Ageing</button><button data-p="reasons">⚑ &nbsp; Attempts & Failure Reasons</button><button data-p="reports">▦ &nbsp; Courier Reports</button><div class="section">DATA & REPORTS</div><button data-p="import">⇧ &nbsp; Import Courier Reports</button><button data-p="exports">⇩ &nbsp; Export & Management Reports</button></nav><div class="foot">DEX + PostEx analytics<br>Pakistan · PKR-ready reporting<br>Imported file snapshot · not live API</div></aside><main class="main"><header class="top"><div class="split"><button class="btn mobile" id="menu">☰</button><span class="small">Workspace / <b id="crumb">Executive Overview</b></span></div><div class="split"><span class="tag">DATA WORKSPACE</span><b style="font-size:11px">ECOM INTEL</b></div></header><div class="content">
+
+/* Authentication gate */
+#ecom-auth-gate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at 78% 12%,rgba(37,201,149,.16),transparent 34%),radial-gradient(ellipse at 10% 90%,rgba(104,169,232,.12),transparent 35%),#080e15;color:#eaf3f6}
+#ecom-auth-gate[hidden]{display:none!important}
+.auth-shell{width:min(100%,960px);min-height:560px;display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden;border:1px solid #2b414e;border-radius:25px;background:#101b25;box-shadow:0 35px 100px rgba(0,0,0,.48)}
+.auth-brand{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:48px;background:linear-gradient(145deg,rgba(15,46,48,.98),rgba(13,26,38,.98))}
+.auth-brand:after{content:"";position:absolute;width:310px;height:310px;border-radius:50%;right:-110px;bottom:-125px;border:1px solid rgba(75,215,176,.22);box-shadow:0 0 0 35px rgba(75,215,176,.035),0 0 0 75px rgba(75,215,176,.025)}
+.auth-brand-logo{font-size:15px;font-weight:900;letter-spacing:3px;color:#f4fbfa}.auth-brand-logo span{display:block;font-size:9px;letter-spacing:4px;color:#79bba9;margin-top:7px}
+.auth-brand-copy{position:relative;z-index:1}.auth-brand-copy .eyebrow{font-size:10px;font-weight:800;letter-spacing:3px;color:#4bd7b0}.auth-brand-copy h1{font-size:clamp(32px,4vw,48px);line-height:1.08;letter-spacing:-1.8px;margin:18px 0;color:#f2f8f8}.auth-brand-copy p{max-width:360px;line-height:1.8;color:#a4b8c2;font-size:13px}
+.auth-brand-foot{font-size:10px;color:#718a98;letter-spacing:.5px}
+.auth-form-side{padding:52px 44px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(145deg,#14212c,#101922)}
+.auth-form-side h2{font-size:25px;color:#f1f6f8;margin:0 0 8px;letter-spacing:-.5px}.auth-sub{font-size:12px;color:#91a5b2;margin:0 0 30px;line-height:1.7}
+.auth-field{margin-bottom:17px}.auth-field label{display:block;font-size:11px;font-weight:700;color:#b7c8d1;margin-bottom:8px}.auth-field input{width:100%;height:46px;padding:0 14px;border:1px solid #354b59;border-radius:10px;background:#0c1720;color:#edf5f7;outline:none}.auth-field input:focus{border-color:#25c995;box-shadow:0 0 0 3px rgba(37,201,149,.12)}
+.auth-submit{width:100%;height:47px;border:0;border-radius:10px;background:linear-gradient(110deg,#087d68,#12a982);color:#fff;font-weight:800;letter-spacing:.2px;cursor:pointer;box-shadow:0 8px 22px rgba(18,169,130,.18);margin-top:6px}.auth-submit:disabled{opacity:.55;cursor:wait}
+.auth-switch{margin-top:22px;text-align:center;color:#91a5b2;font-size:12px}.auth-switch button{background:none;border:0;color:#55dfb8;font-weight:800;cursor:pointer;padding:4px}
+.auth-error{display:none;margin:0 0 14px;padding:10px 12px;border-radius:9px;background:#3a2029;border:1px solid #70404d;color:#ff9aaa;font-size:11px;line-height:1.5}.auth-error.show{display:block}
+.auth-security{margin-top:22px;font-size:10px;color:#6f8794;line-height:1.6;text-align:center}
+#logoutBtn{font-size:11px}
+@media(max-width:700px){#ecom-auth-gate{padding:12px}.auth-shell{grid-template-columns:1fr;min-height:auto;max-width:430px}.auth-brand{padding:24px 25px 22px;min-height:160px}.auth-brand-copy{margin-top:25px}.auth-brand-copy h1{font-size:28px;margin:9px 0}.auth-brand-copy p{display:none}.auth-brand-foot{display:none}.auth-form-side{padding:30px 25px 32px}.auth-form-side h2{font-size:22px}}
+</style></head><body>
+<div id="ecom-auth-gate">
+ <div class="auth-shell">
+  <section class="auth-brand">
+   <div class="auth-brand-logo">ECOM INTEL<span>BUSINESS CONTROL ROOM</span></div>
+   <div class="auth-brand-copy"><div class="eyebrow">OPERATIONAL INTELLIGENCE</div><h1>Clarity for every shipment.</h1><p>One secure workspace for courier performance, delivery lead time, city analytics and operational decisions.</p></div>
+   <div class="auth-brand-foot">PRIVATE WORKSPACE · PAKISTAN</div>
+  </section>
+  <section class="auth-form-side">
+   <h2 id="authHeading">Welcome back</h2><p class="auth-sub" id="authSub">Sign in to access your ECOM INTEL workspace.</p>
+   <div class="auth-error" id="authError" role="alert"></div>
+   <form id="authForm">
+    <div class="auth-field" id="authNameWrap" hidden><label for="authName">Full name</label><input id="authName" autocomplete="name" maxlength="80" placeholder="Your name"></div>
+    <div class="auth-field"><label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="username" required placeholder="name@company.com"></div>
+    <div class="auth-field"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" required minlength="8" placeholder="Enter your password"></div>
+    <button class="auth-submit" id="authSubmit" type="submit">Sign in securely</button>
+   </form>
+   <div class="auth-switch" id="authSwitch">First time here? <button type="button" id="authToggle">Create account</button></div>
+   <div class="auth-security">Secure email and password authentication · Your session is checked when this page opens.</div>
+  </section>
+ </div>
+</div>
+<aside class="side" id="side"><div class="logo">ECOM INTEL<small>BUSINESS CONTROL ROOM</small></div><div class="section">OPERATIONS</div><nav class="nav"><button class="active" data-p="overview">▦ &nbsp; Executive Overview</button><button data-p="daily">▤ &nbsp; Date-wise Performance</button><button data-p="city">⌖ &nbsp; City-wise Performance</button><button data-p="courier">⇄ &nbsp; Courier Scorecard</button><button data-p="leadtime">◷ &nbsp; Delivery Lead Time</button><button data-p="ageing">◷ &nbsp; Pending & Ageing</button><button data-p="reasons">⚑ &nbsp; Attempts & Failure Reasons</button><button data-p="reports">▦ &nbsp; Courier Reports</button><div class="section">DATA & REPORTS</div><button data-p="import">⇧ &nbsp; Import Courier Reports</button><button data-p="exports">⇩ &nbsp; Export & Management Reports</button></nav><div class="foot">DEX + PostEx analytics<br>Pakistan · PKR-ready reporting<br>Imported file snapshot · not live API</div></aside><main class="main"><header class="top"><div class="split"><button class="btn mobile" id="menu">☰</button><span class="small">Workspace / <b id="crumb">Executive Overview</b></span></div><div class="split"><span class="tag">DATA WORKSPACE</span><b style="font-size:11px">ECOM INTEL</b><button class="btn" id="logoutBtn" type="button">Sign out</button></div></header><div class="content">
 <div class="filters"><div class="field"><label>From date</label><input type="date" id="from"></div><div class="field"><label>To date</label><input type="date" id="to"></div><div class="field"><label>Courier</label><select id="courier"><option>All Couriers</option><option>DEX</option><option>PostEx</option></select></div><div class="field"><label>City</label><select id="cityFilter"><option>All Cities</option></select></div><div class="field"><label>DEX order status</label><select id="dexStatusFilter"><option>All DEX statuses</option></select></div><div class="field"><label>Province</label><select id="provinceFilter"><option>All Provinces</option></select></div><div class="field"><label>Area</label><select id="areaFilter"><option>All Areas</option></select></div><button class="btn primary" id="apply">Apply filters</button><button class="btn" id="reset">Reset</button><div class="actions"><button class="btn" id="exportFiltered">Export filtered CSV</button><button class="btn" onclick="window.print()">Print / Save PDF</button></div></div>
 <section class="page active" id="p-overview"><div class="head"><div><h1>Executive Overview</h1><p>Courier health, delivery outcomes and operational workload for your selected booking dates.</p></div><span class="pill" id="dataState">Awaiting import</span></div><div class="note">Import DEX and PostEx Excel/CSV files from Import Courier Reports to populate the dashboard. The same date, courier and city filters control every report below.</div><div class="grid kpis" id="kpis"></div><div class="grid two"><div class="card"><h3 style="font-size:13px;margin:0 0 12px">Daily shipment outcomes</h3><div id="overviewBars"></div></div><div class="card"><h3 style="font-size:13px;margin:0 0 12px">Courier health</h3><div id="health"></div></div></div><div class="card" style="margin-top:13px"><h3 style="font-size:13px;margin:0 0 12px">Date-wise city performance preview</h3><div class="tablewrap"><table id="overviewCity"></table></div></div></section>
 <section class="page" id="p-daily"><div class="head"><div><h1>Date-wise Performance</h1><p>Each booking date split by courier, with deliveries, returns, open workload and matured success.</p></div><div class="actions"><button class="btn" onclick="exportDaily()">Export date-wise CSV</button></div></div><div class="card"><div class="tablewrap"><table id="dailyTable"></table></div></div></section>
@@ -363,4 +404,34 @@ document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.quer
 $('menu').onclick=()=>$('side').classList.toggle('open');
 window.exportDaily=exportDaily;window.exportCity=exportCity;window.exportCourier=exportCourier;window.exportCityDaily=exportCityDaily;window.exportAgeing=exportAgeing;window.exportReasons=exportReasons;
 setDates();F={from:$('from').value,to:$('to').value,courier:'All Couriers',city:'All Cities'};render();
-</script></body></html>
+</script>
+<script type="module">
+const AUTH_URL="https://ep-old-star-biv5hvk9.neonauth.c-5.ap-southeast-1.aws.neon.tech/ecom_intel/auth";
+const gate=document.getElementById("ecom-auth-gate"),form=document.getElementById("authForm"),err=document.getElementById("authError"),submit=document.getElementById("authSubmit");
+let auth=null,mode="signin";
+function showError(message){err.textContent=message;err.classList.add("show")}
+function hideGate(){gate.hidden=true;document.body.style.overflow=""}
+function showGate(){gate.hidden=false;document.body.style.overflow="hidden"}
+function setMode(next){mode=next;err.classList.remove("show");document.getElementById("authNameWrap").hidden=mode!=="signup";document.getElementById("authHeading").textContent=mode==="signup"?"Create your account":"Welcome back";document.getElementById("authSub").textContent=mode==="signup"?"Create an account to enter the ECOM INTEL workspace.":"Sign in to access your ECOM INTEL workspace.";submit.textContent=mode==="signup"?"Create account":"Sign in securely";document.getElementById("authPassword").autocomplete=mode==="signup"?"new-password":"current-password";document.getElementById("authSwitch").innerHTML=mode==="signup"?'Already registered? <button type="button" id="authToggle">Sign in</button>':'First time here? <button type="button" id="authToggle">Create account</button>';document.getElementById("authToggle").onclick=()=>setMode(mode==="signup"?"signin":"signup")}
+try{
+ const {createAuthClient}=await import("https://esm.sh/@neon/auth");
+ auth=createAuthClient(AUTH_URL);
+ const result=await auth.getSession();
+ const session=result?.data?.session||result?.data;
+ if(session?.user){hideGate()}else{showGate()}
+}catch(e){showGate();showError("Secure sign-in service could not be reached. Check your connection and reload.")}
+form.addEventListener("submit",async e=>{
+ e.preventDefault();if(!auth){showError("Authentication service is unavailable. Please reload the page.");return}
+ err.classList.remove("show");submit.disabled=true;submit.textContent=mode==="signup"?"Creating account…":"Signing in…";
+ const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value;
+ try{
+  const result=mode==="signup"?await auth.signUp.email({email,password,name:document.getElementById("authName").value.trim()||email.split("@")[0]}):await auth.signIn.email({email,password});
+  if(result?.error)throw new Error(result.error.message||"Authentication failed.");
+  const check=await auth.getSession(),session=check?.data?.session||check?.data;
+  if(session?.user){hideGate();location.reload()}else if(mode==="signup"){setMode("signin");showError("Account created. Please sign in with your new credentials.")}else{throw new Error("Sign-in did not create a session. Please check your credentials and try again.")}
+ }catch(e){showError(e?.message||"Unable to sign in. Please try again.")}finally{submit.disabled=false;submit.textContent=mode==="signup"?"Create account":"Sign in securely"}
+});
+document.getElementById("authToggle").onclick=()=>setMode("signup");
+document.getElementById("logoutBtn")?.addEventListener("click",async()=>{try{await auth.signOut()}finally{showGate();setMode("signin")}});
+</script>
+</body></html>
