@@ -93,6 +93,67 @@ body{background:radial-gradient(ellipse at 90% -20%,rgba(25,166,166,.10),transpa
 table{border-collapse:separate;border-spacing:0}th{background:#edf3f8;color:#526981;border-bottom:1px solid #dce5ef}td{color:#344a63;border-bottom:1px solid #edf1f6}tbody tr:nth-child(even){background:#f8fafc}tbody tr:hover{background:#eef8f8}
 .tag.good{background:#e4f5ed;color:#13734f}.tag.bad{background:#fdebef;color:#b52e49}.tag.amber{background:#fff3dc;color:#956313}.tag:not(.good):not(.bad):not(.amber){background:#eaf2fb;color:#34658e}.track{background:#e5ebf2}.track i{background:linear-gradient(90deg,#168d83,#42c3b2)!important}
 @media(prefers-reduced-motion:no-preference){.card,.btn,.nav button,.report-tile{transition:all .18s ease}}
+
+/* ECOM INTEL — premium obsidian / champagne dark theme */
+:root{
+ --bg:#080d17;--nav:#0b1423;--ink:#edf3fb;--muted:#94a6bd;--line:rgba(158,181,211,.16);
+ --blue:#8ab8ff;--green:#43d6a2;--amber:#f2c477;--red:#ff7188;
+ --perf-green:#43d6a2;--perf-green-soft:#102f2a;--perf-red:#ff7188;--perf-red-soft:#391d2a;
+ --perf-amber:#f2c477;--perf-amber-soft:#392f1d;--perf-blue:#8ab8ff;--perf-blue-soft:#172d43;
+ --perf-violet:#c0a8ff;--perf-ink:#edf3fb;
+ color-scheme:dark
+}
+html,body{background:#080d17!important;color:#edf3fb!important}
+body{background:radial-gradient(ellipse at 84% -18%,rgba(65,112,173,.22),transparent 42%),radial-gradient(ellipse at 3% 25%,rgba(28,158,132,.10),transparent 34%),linear-gradient(145deg,#080d17,#0b1321 58%,#0a1220)!important;color:#edf3fb!important}
+.side{background:linear-gradient(180deg,#0a1424 0%,#101d30 100%)!important;border-right:1px solid rgba(155,180,211,.15)!important;box-shadow:10px 0 35px rgba(0,0,0,.28)!important;color:#d5e0ef}
+.logo{color:#f7f9fc!important}.logo small,.foot{color:#8499b4!important}.section{color:#d8b88e!important;font-weight:800}
+.nav button{color:#b7c6da!important;border:1px solid transparent!important}
+.nav button.active,.nav button:hover{background:linear-gradient(100deg,rgba(45,180,155,.19),rgba(90,132,198,.17))!important;border-color:rgba(94,194,180,.25)!important;color:#fff!important;box-shadow:inset 3px 0 #56d6b4}
+.main{background:transparent!important}
+.top{background:rgba(11,19,33,.88)!important;color:#dce7f5!important;border-bottom:1px solid rgba(158,181,211,.16)!important;backdrop-filter:blur(18px)!important;box-shadow:0 8px 28px rgba(0,0,0,.12)}
+.content{color:#eaf1fa}
+.head h1,.page .card h3{color:#f1f5fb!important}.head p,.small,.sub,.klabel,.report-meta{color:#91a4bc!important}
+.card,.filters,.toolbar{background:linear-gradient(145deg,rgba(21,33,52,.97),rgba(12,21,36,.99))!important;border:1px solid rgba(158,181,211,.16)!important;border-radius:15px!important;box-shadow:0 12px 34px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.025)!important;color:#eaf1fa!important}
+.card{padding:18px}
+.card:hover{border-color:rgba(122,165,215,.28)!important}
+.kpis .card{position:relative;overflow:hidden}
+.kpis .card:nth-child(1){border-top:2px solid #9aabc2!important}
+.kpis .card:nth-child(2){border-top:2px solid #43d6a2!important;background:linear-gradient(145deg,rgba(17,59,49,.94),rgba(13,29,39,.98))!important}
+.kpis .card:nth-child(3){border-top:2px solid #f2c477!important;background:linear-gradient(145deg,rgba(61,47,24,.78),rgba(18,27,41,.98))!important}
+.kpis .card:nth-child(4){border-top:2px solid #ff7188!important;background:linear-gradient(145deg,rgba(63,27,41,.82),rgba(19,25,41,.98))!important}
+.kpis .card:nth-child(5){border-top:2px solid #8ab8ff!important;background:linear-gradient(145deg,rgba(22,45,68,.86),rgba(15,26,43,.98))!important}
+.kpis .card:nth-child(2) .kval{color:#58e3b0!important}.kpis .card:nth-child(3) .kval{color:#f4cd82!important}.kpis .card:nth-child(4) .kval{color:#ff91a2!important}.kpis .card:nth-child(5) .kval{color:#9bc8ff!important}
+.field label{color:#aebed2!important}
+input,select,textarea,.field input,.field select{background:#0c1728!important;color:#edf3fb!important;border:1px solid rgba(151,177,210,.23)!important;border-radius:9px!important;accent-color:#54cdb1}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:#56cdb5!important;box-shadow:0 0 0 3px rgba(86,205,181,.12)!important}
+select option{background:#101d30;color:#edf3fb}
+.btn{background:#142238!important;color:#dce8f6!important;border:1px solid rgba(154,179,211,.22)!important;border-radius:10px!important;box-shadow:none!important}
+.btn.primary{background:linear-gradient(110deg,#167f82,#2566a0)!important;color:#fff!important;border:1px solid rgba(110,214,201,.32)!important;box-shadow:0 7px 20px rgba(22,126,145,.22)!important}
+.btn:hover{filter:brightness(1.14);transform:translateY(-1px);border-color:rgba(94,194,180,.45)!important}
+.note{background:linear-gradient(120deg,rgba(21,64,74,.45),rgba(19,36,56,.72))!important;border:1px solid rgba(86,180,180,.2)!important;color:#c1d7e5!important;border-radius:11px!important}
+.note.warn{background:rgba(78,56,24,.34)!important;border-color:rgba(242,196,119,.25)!important;color:#f2d49b!important}
+.tag,.pill{background:rgba(105,146,190,.14)!important;color:#b8d8f5!important;border:1px solid rgba(138,184,255,.22)!important}
+.tag.good{background:rgba(30,155,112,.17)!important;color:#7ce9bd!important;border-color:rgba(67,214,162,.32)!important}
+.tag.bad{background:rgba(199,59,88,.17)!important;color:#ff9aaa!important;border-color:rgba(255,113,136,.32)!important}
+.tag.amber{background:rgba(181,132,48,.17)!important;color:#f5d38c!important;border-color:rgba(242,196,119,.3)!important}
+.tag:not(.good):not(.bad):not(.amber){background:rgba(69,127,190,.15)!important;color:#a9d2ff!important;border-color:rgba(138,184,255,.22)!important}
+.tablewrap{border:1px solid rgba(151,177,210,.13)!important;border-radius:11px!important;background:#0d1829!important}
+table{border-collapse:separate!important;border-spacing:0!important;background:transparent!important}
+th{background:linear-gradient(180deg,#17263c,#111e31)!important;color:#aebfd4!important;border-bottom:1px solid rgba(151,177,210,.18)!important}
+td{background:transparent!important;color:#d4dfed!important;border-bottom:1px solid rgba(151,177,210,.10)!important}
+tbody tr:nth-child(even){background:rgba(255,255,255,.018)!important}
+tbody tr:hover{background:rgba(91,145,198,.10)!important}
+.track{background:#25364b!important;border:1px solid rgba(158,181,211,.12)!important;border-radius:99px!important}
+.track i{background:linear-gradient(90deg,#27b98c,#6ce5ba)!important;box-shadow:0 0 12px rgba(67,214,162,.2)}
+.barrow{color:#d4dfed!important}
+.report-grid .report-tile{background:linear-gradient(145deg,#17263c,#111d30)!important;border:1px solid rgba(151,177,210,.18)!important;color:#dbe7f5!important;border-radius:12px!important}
+.report-grid .report-tile:hover,.report-grid .report-tile.active{background:linear-gradient(120deg,rgba(25,119,120,.35),rgba(38,83,133,.35))!important;border-color:rgba(86,205,181,.48)!important;color:#fff!important;box-shadow:0 8px 24px rgba(0,0,0,.2)!important}
+.uploadzone{background:rgba(10,20,35,.58)!important;border:1px dashed rgba(138,184,255,.28)!important;color:#e2ebf7!important;border-radius:12px!important}
+.status{color:#9eb2cb!important}
+.footer{color:#7186a1!important}
+.report-result{background:transparent}
+@media(max-width:700px){.top{background:rgba(11,19,33,.96)!important}.side{box-shadow:14px 0 35px rgba(0,0,0,.38)!important}}
+@media print{html,body{background:#fff!important;color:#111!important}.side,.top{display:none!important}.main{margin:0!important}.card,.filters,.toolbar{background:#fff!important;color:#111!important;box-shadow:none!important}td,th{color:#111!important;background:#fff!important}}
 </style></head><body><aside class="side" id="side"><div class="logo">ECOM INTEL<small>BUSINESS CONTROL ROOM</small></div><div class="section">OPERATIONS</div><nav class="nav"><button class="active" data-p="overview">▦ &nbsp; Executive Overview</button><button data-p="daily">▤ &nbsp; Date-wise Performance</button><button data-p="city">⌖ &nbsp; City-wise Performance</button><button data-p="courier">⇄ &nbsp; Courier Scorecard</button><button data-p="leadtime">◷ &nbsp; Delivery Lead Time</button><button data-p="ageing">◷ &nbsp; Pending & Ageing</button><button data-p="reasons">⚑ &nbsp; Attempts & Failure Reasons</button><button data-p="reports">▦ &nbsp; Courier Reports</button><div class="section">DATA & REPORTS</div><button data-p="import">⇧ &nbsp; Import Courier Reports</button><button data-p="exports">⇩ &nbsp; Export & Management Reports</button></nav><div class="foot">DEX + PostEx analytics<br>Pakistan · PKR-ready reporting<br>Imported file snapshot · not live API</div></aside><main class="main"><header class="top"><div class="split"><button class="btn mobile" id="menu">☰</button><span class="small">Workspace / <b id="crumb">Executive Overview</b></span></div><div class="split"><span class="tag">DATA WORKSPACE</span><b style="font-size:11px">ECOM INTEL</b></div></header><div class="content">
 <div class="filters"><div class="field"><label>From date</label><input type="date" id="from"></div><div class="field"><label>To date</label><input type="date" id="to"></div><div class="field"><label>Courier</label><select id="courier"><option>All Couriers</option><option>DEX</option><option>PostEx</option></select></div><div class="field"><label>City</label><select id="cityFilter"><option>All Cities</option></select></div><div class="field"><label>DEX order status</label><select id="dexStatusFilter"><option>All DEX statuses</option></select></div><div class="field"><label>Province</label><select id="provinceFilter"><option>All Provinces</option></select></div><div class="field"><label>Area</label><select id="areaFilter"><option>All Areas</option></select></div><button class="btn primary" id="apply">Apply filters</button><button class="btn" id="reset">Reset</button><div class="actions"><button class="btn" id="exportFiltered">Export filtered CSV</button><button class="btn" onclick="window.print()">Print / Save PDF</button></div></div>
 <section class="page active" id="p-overview"><div class="head"><div><h1>Executive Overview</h1><p>Courier health, delivery outcomes and operational workload for your selected booking dates.</p></div><span class="pill" id="dataState">Awaiting import</span></div><div class="note">Import DEX and PostEx Excel/CSV files from Import Courier Reports to populate the dashboard. The same date, courier and city filters control every report below.</div><div class="grid kpis" id="kpis"></div><div class="grid two"><div class="card"><h3 style="font-size:13px;margin:0 0 12px">Daily shipment outcomes</h3><div id="overviewBars"></div></div><div class="card"><h3 style="font-size:13px;margin:0 0 12px">Courier health</h3><div id="health"></div></div></div><div class="card" style="margin-top:13px"><h3 style="font-size:13px;margin:0 0 12px">Date-wise city performance preview</h3><div class="tablewrap"><table id="overviewCity"></table></div></div></section>
