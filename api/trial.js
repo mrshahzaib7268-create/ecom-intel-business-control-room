@@ -48,6 +48,7 @@ export default async function handler(req, res) {
         const all = await sql`SELECT user_id, starts_at, ends_at FROM public.user_trials ORDER BY starts_at DESC`;
         return res.status(200).json({ trials: all });
       }
+      if (caller.isAdmin) return res.status(200).json({ isAdmin: true, active: true, trialRequired: false });
       let rows = await sql`SELECT starts_at, ends_at FROM public.user_trials WHERE user_id = ${caller.id}::uuid LIMIT 1`;
       if (!rows.length && new Date(caller.createdAt).getTime() >= new Date(TRIAL_LAUNCH_AT).getTime()) {
         const created = await ensureTrial(caller.id, caller.createdAt);
