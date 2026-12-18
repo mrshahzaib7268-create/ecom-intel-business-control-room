@@ -270,7 +270,7 @@ tbody tr:nth-child(even){background:#14212b!important}tbody tr:hover{background:
 .auth-field{margin-bottom:17px}.auth-field label{display:block;font-size:11px;font-weight:700;color:#b7c8d1;margin-bottom:8px}.auth-field input{width:100%;height:46px;padding:0 14px;border:1px solid #354b59;border-radius:10px;background:#0c1720;color:#edf5f7;outline:none}.auth-field input:focus{border-color:#25c995;box-shadow:0 0 0 3px rgba(37,201,149,.12)}
 .auth-submit{width:100%;height:47px;border:0;border-radius:10px;background:linear-gradient(110deg,#087d68,#12a982);color:#fff;font-weight:800;letter-spacing:.2px;cursor:pointer;box-shadow:0 8px 22px rgba(18,169,130,.18);margin-top:6px}.auth-submit:disabled{opacity:.55;cursor:wait}
 .auth-switch{margin-top:22px;text-align:center;color:#91a5b2;font-size:12px}.auth-switch button{background:none;border:0;color:#55dfb8;font-weight:800;cursor:pointer;padding:4px}
-.auth-error{display:none;margin:0 0 14px;padding:10px 12px;border-radius:9px;background:#3a2029;border:1px solid #70404d;color:#ff9aaa;font-size:11px;line-height:1.5}.auth-error.show{display:block}
+.auth-error{display:none;margin:0 0 14px;padding:10px 12px;border-radius:9px;background:#3a2029;border:1px solid #70404d;color:#ff9aaa;font-size:11px;line-height:1.5}.auth-error.show{display:block}.auth-error.success{display:block;background:#173326;border-color:#286b49;color:#9ce7b9}
 .auth-security{margin-top:22px;font-size:10px;color:#6f8794;line-height:1.6;text-align:center}
 #logoutBtn{font-size:11px}
 @media(max-width:700px){#ecom-auth-gate{padding:12px}.auth-shell{grid-template-columns:1fr;min-height:auto;max-width:430px}.auth-brand{padding:24px 25px 22px;min-height:160px}.auth-brand-copy{margin-top:25px}.auth-brand-copy h1{font-size:28px;margin:9px 0}.auth-brand-copy p{display:none}.auth-brand-foot{display:none}.auth-form-side{padding:30px 25px 32px}.auth-form-side h2{font-size:22px}}
@@ -325,11 +325,11 @@ input,select,textarea,.field input,.field select{background:#181616!important;co
    <div class="auth-error" id="authError" role="alert"></div>
    <form id="authForm">
     <div class="auth-field" id="authNameWrap" hidden><label for="authName">Full name</label><input id="authName" autocomplete="name" maxlength="80" placeholder="Your name"></div>
-    <div class="auth-field"><label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="username" required placeholder="name@company.com"></div>
-    <div class="auth-field"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" required minlength="8" placeholder="Enter your password"></div>
+    <div class="auth-field" id="authEmailWrap"><label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="username" required placeholder="name@company.com"></div>
+    <div class="auth-field" id="authPasswordWrap"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" required minlength="8" placeholder="Enter your password"></div>
     <button class="auth-submit" id="authSubmit" type="submit">Sign in securely</button>
    </form>
-   <div class="auth-switch" id="authSwitch">First time here? <button type="button" id="authToggle">Create account</button></div>
+   <div class="auth-switch" id="authSwitch">Forgot your password? <button type="button" id="authToggle">Reset password</button></div>
    <div class="auth-security">Secure email and password authentication · Your session is checked when this page opens.</div>
   </section>
  </div>
@@ -516,7 +516,7 @@ let showAdminAccess=null;
 function showError(message){err.textContent=message;err.classList.add("show")}
 function hideGate(){gate.hidden=true;document.body.style.overflow=""}
 function showGate(){gate.hidden=false;document.body.style.overflow="hidden"}
-function setMode(next){mode=next;err.classList.remove("show");document.getElementById("authNameWrap").hidden=mode!=="signup";document.getElementById("authHeading").textContent=mode==="signup"?"Create your account":"Welcome back";document.getElementById("authSub").textContent=mode==="signup"?"Create an account to enter the ECOM INTEL workspace.":"Sign in to access your ECOM INTEL workspace.";submit.textContent=mode==="signup"?"Create account":"Sign in securely";document.getElementById("authPassword").autocomplete=mode==="signup"?"new-password":"current-password";document.getElementById("authSwitch").innerHTML=mode==="signup"?'Already registered? <button type="button" id="authToggle">Sign in</button>':'First time here? <button type="button" id="authToggle">Create account</button>';document.getElementById("authToggle").onclick=()=>setMode(mode==="signup"?"signin":"signup")}
+function setMode(next){mode=next;err.classList.remove("show","success");const forgot=mode==="forgot",reset=mode==="reset";document.getElementById("authNameWrap").hidden=true;document.getElementById("authEmailWrap").hidden=reset;document.getElementById("authEmail").required=!reset;document.getElementById("authPasswordWrap").hidden=forgot;document.getElementById("authPassword").required=!forgot;document.getElementById("authPassword").autocomplete=reset?"new-password":"current-password";document.getElementById("authHeading").textContent=reset?"Set a new password":forgot?"Reset your password":"Welcome back";document.getElementById("authSub").textContent=reset?"Choose a new password for your ECOM INTEL account.":forgot?"Enter your account email and we’ll send you a secure password reset link.":"Sign in to access your ECOM INTEL workspace.";submit.textContent=reset?"Update password":forgot?"Send reset link":"Sign in securely";document.getElementById("authSwitch").innerHTML=mode==="signin"?"Forgot your password? <button type=\"button\" id=\"authToggle\">Reset password</button>":"Remembered your password? <button type=\"button\" id=\"authToggle\">Back to sign in</button>";document.getElementById("authToggle").onclick=()=>setMode(mode==="signin"?"forgot":"signin")}
 function readLastTouch(){try{return Number(localStorage.getItem(IDLE_KEY))||0}catch{return 0}}
 function saveLastTouch(){lastTouch=Date.now();try{localStorage.setItem(IDLE_KEY,String(lastTouch))}catch{}}
 async function expireForIdle(){if(idleSigningOut||!auth)return;idleSigningOut=true;clearInterval(idleTimer);try{await auth.signOut()}catch(e){}try{localStorage.removeItem(IDLE_KEY)}catch{}showGate();setMode("signin");showError("You were signed out after 30 minutes of inactivity. Please sign in again.");idleSigningOut=false}
@@ -542,24 +542,10 @@ try{
  const session=await getVerifiedSession();
  showAdminAccess(session?.user||null);
 
- if(session?.user){const previous=readLastTouch();if(previous&&Date.now()-previous>=IDLE_LIMIT){await expireForIdle()}else{if(!previous)saveLastTouch();hideGate();startIdleTimer()}}else{showGate();setMode("signin")}
+ const resetToken=new URLSearchParams(window.location.search).get("token");\n if(resetToken){showGate();setMode("reset")}else if(session?.user){const previous=readLastTouch();if(previous&&Date.now()-previous>=IDLE_LIMIT){await expireForIdle()}else{if(!previous)saveLastTouch();hideGate();startIdleTimer()}}else{showGate();setMode("signin")}
 }catch(e){showGate();showError("Secure sign-in service could not be reached. Check your connection and reload.")}
 ["pointerdown","keydown","touchstart","mousemove","wheel"].forEach(ev=>window.addEventListener(ev,recordActivity,{passive:true}));
-form.addEventListener("submit",async e=>{
- e.preventDefault();if(!auth){showError("Authentication service is unavailable. Please reload the page.");return}
- err.classList.remove("show");submit.disabled=true;submit.textContent=mode==="signup"?"Creating account…":"Signing in…";
- const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value,action=mode;
- try{
-  const result=action==="signup"?await auth.signUp.email({email,password,name:document.getElementById("authName").value.trim()||email.split("@")[0]}):await auth.signIn.email({email,password});
-  if(result?.error)throw new Error(result.error.message||"Authentication failed.");
-  const signedInUser=result?.data?.user||result?.user||result?.data?.session?.user||result?.session?.user;
-  if(signedInUser){showAdminAccess(signedInUser);saveLastTouch();hideGate();startIdleTimer();return}
-  const session=await getVerifiedSession();
-  if(session?.user){showAdminAccess(session.user);saveLastTouch();hideGate();startIdleTimer();return}
-  setMode("signin");showError(action==="signup"?"Account created, but a persistent session was not confirmed. Please sign in.":"Sign-in was not saved as a persistent session. Please try again; if it repeats, check browser cookie settings.");
- }catch(e){const message=e?.message||e?.cause?.message||"Unable to sign in. Please try again.";showError(message)}finally{submit.disabled=false;submit.textContent=mode==="signup"?"Create account":"Sign in securely"}
-});
-document.getElementById("authToggle").onclick=()=>setMode("signup");
+form.addEventListener("submit",async e=>{\n e.preventDefault();if(!auth){showError("Authentication service is unavailable. Please reload the page.");return}\n err.classList.remove("show","success");submit.disabled=true;\n const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value,action=mode;\n try{\n  if(action==="forgot"){const result=await auth.requestPasswordReset({email,redirectTo:window.location.origin+window.location.pathname});if(result?.error)throw new Error(result.error.message||"Could not send reset email.");err.textContent="If an account exists for this email, a password reset link has been sent. Please check your inbox.";err.classList.add("show","success");return}\n  if(action==="reset"){const token=new URLSearchParams(window.location.search).get("token");if(!token)throw new Error("Password reset link is missing or expired. Request a new link.");const result=await auth.resetPassword({newPassword:password,token});if(result?.error)throw new Error(result.error.message||"Could not update password.");history.replaceState({},document.title,window.location.pathname);document.getElementById("authPassword").value="";setMode("signin");err.textContent="Password updated successfully. Please sign in with your new password.";err.classList.add("show","success");return}\n  const result=await auth.signIn.email({email,password});if(result?.error)throw new Error(result.error.message||"Authentication failed.");const signedInUser=result?.data?.user||result?.user||result?.data?.session?.user||result?.session?.user;if(signedInUser){showAdminAccess(signedInUser);saveLastTouch();hideGate();startIdleTimer();return}const session=await getVerifiedSession();if(session?.user){showAdminAccess(session.user);saveLastTouch();hideGate();startIdleTimer();return}showError("Sign-in was not saved as a persistent session. Please try again; if it repeats, check browser cookie settings.");\n }catch(e){showError(e?.message||e?.cause?.message||"Unable to complete this request. Please try again.")}finally{submit.disabled=false;submit.textContent=mode==="reset"?"Update password":mode==="forgot"?"Send reset link":"Sign in securely"}\n});\ndocument.getElementById("authToggle").onclick=()=>setMode("forgot");
 document.getElementById("logoutBtn")?.addEventListener("click",async()=>{clearInterval(idleTimer);try{await auth.signOut()}finally{try{localStorage.removeItem(IDLE_KEY)}catch{}showGate();setMode("signin")}});
 </script>
 </body></html>
