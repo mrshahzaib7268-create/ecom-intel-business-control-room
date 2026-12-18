@@ -500,7 +500,7 @@ async function expireForIdle(){if(idleSigningOut||!auth)return;idleSigningOut=tr
 function checkIdle(){if(gate.hidden&&Date.now()-Math.max(lastTouch,readLastTouch())>=IDLE_LIMIT)expireForIdle()}
 function startIdleTimer(){clearInterval(idleTimer);if(gate.hidden){if(!readLastTouch())saveLastTouch();idleTimer=setInterval(checkIdle,15000)}}
 function recordActivity(){if(gate.hidden){saveLastTouch()}}
-async function getVerifiedSession(){let last;for(let i=0;i<4;i++){try{const r=await auth.getSession();if(r?.error)throw r.error;const data=r?.data;const session=data?.session||data;if(session?.user)return session;last=r}catch(e){last=e}if(i<3)await new Promise(resolve=>setTimeout(resolve,500*(i+1)))}if(last)console.warn("Session check did not return an active user:",last);return null}
+async function getVerifiedSession(){let last;for(let i=0;i<5;i++){try{const r=await auth.getSession();if(r?.error)throw r.error;const data=r?.data;if(data?.user)return data;if(data?.session?.user)return data.session;last=r}catch(e){last=e}if(i<4)await new Promise(resolve=>setTimeout(resolve,400*(i+1)))}if(last)console.warn("Neon Auth getSession response did not contain data.user:",last);return null}
 try{
  const {createAuthClient}=await import("https://esm.sh/@neon/auth");
  auth=createAuthClient(AUTH_URL);
@@ -516,6 +516,7 @@ form.addEventListener("submit",async e=>{
   const result=action==="signup"?await auth.signUp.email({email,password,name:document.getElementById("authName").value.trim()||email.split("@")[0]}):await auth.signIn.email({email,password});
   if(result?.error)throw new Error(result.error.message||"Authentication failed.");
   if(result?.data?.redirect===true){return}
+  if(result?.data?.user){saveLastTouch();hideGate();startIdleTimer();return}
   const session=await getVerifiedSession();
   if(session?.user){saveLastTouch();hideGate();startIdleTimer();return}
   setMode("signin");showError(action==="signup"?"Account created, but a persistent session was not confirmed. Please sign in.":"Sign-in was not saved as a persistent session. Please try again; if it repeats, check browser cookie settings.");
