@@ -509,7 +509,8 @@ document.querySelectorAll(".report-tile").forEach(b=>b.onclick=()=>runCourierRep
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('p-'+b.dataset.p).classList.add('active');if(b.dataset.p==='reports')runCourierReport('Courier Overview');if(b.dataset.p==='products'){renderProductPage();switchProductTab('performance')}document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));$('crumb').textContent=b.textContent.trim();$('side').classList.remove('open')});
 $('menu').onclick=()=>$('side').classList.toggle('open');
 window.exportDaily=exportDaily;window.exportCity=exportCity;window.exportCourier=exportCourier;window.exportCityDaily=exportCityDaily;window.exportAgeing=exportAgeing;window.exportReasons=exportReasons;
-setDates();F={from:$('from').value,to:$('to').value,courier:'All Couriers',account:'All Accounts',city:'All Cities',status:'All Statuses',province:'All Provinces',area:'All Areas'};render;
+setDates();F={from:$('from').value,to:$('to').value,courier:'All Couriers',account:'All Accounts',city:'All Cities',status:'All Statuses',province:'All Provinces',area:'All Areas'};render();
+['from','to','courier','accountFilter','cityFilter','statusFilter','provinceFilter','areaFilter'].forEach(id=>$(id).addEventListener('change',()=>{readFilterControls();refreshFilterOptions();render()}));
 </script>
 <script type="module">
 const AUTH_URL="https://ep-old-star-biv5hvk9.neonauth.c-5.ap-southeast-1.aws.neon.tech/ecom_intel/auth";
