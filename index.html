@@ -488,41 +488,40 @@ setDates();F={from:$('from').value,to:$('to').value,courier:'All Couriers',accou
 <script type="module">
 const AUTH_URL="https://ep-old-star-biv5hvk9.neonauth.c-5.ap-southeast-1.aws.neon.tech/ecom_intel/auth";
 const gate=document.getElementById("ecom-auth-gate"),form=document.getElementById("authForm"),err=document.getElementById("authError"),submit=document.getElementById("authSubmit");
-let auth=null,mode="signin";
+const IDLE_LIMIT=30*60*1000,IDLE_KEY="ecom_intel_last_activity_v1";
+let auth=null,mode="signin",idleTimer=null,lastTouch=Date.now(),idleSigningOut=false;
 function showError(message){err.textContent=message;err.classList.add("show")}
 function hideGate(){gate.hidden=true;document.body.style.overflow=""}
 function showGate(){gate.hidden=false;document.body.style.overflow="hidden"}
 function setMode(next){mode=next;err.classList.remove("show");document.getElementById("authNameWrap").hidden=mode!=="signup";document.getElementById("authHeading").textContent=mode==="signup"?"Create your account":"Welcome back";document.getElementById("authSub").textContent=mode==="signup"?"Create an account to enter the ECOM INTEL workspace.":"Sign in to access your ECOM INTEL workspace.";submit.textContent=mode==="signup"?"Create account":"Sign in securely";document.getElementById("authPassword").autocomplete=mode==="signup"?"new-password":"current-password";document.getElementById("authSwitch").innerHTML=mode==="signup"?'Already registered? <button type="button" id="authToggle">Sign in</button>':'First time here? <button type="button" id="authToggle">Create account</button>';document.getElementById("authToggle").onclick=()=>setMode(mode==="signup"?"signin":"signup")}
+function readLastTouch(){try{return Number(localStorage.getItem(IDLE_KEY))||0}catch{return 0}}
+function saveLastTouch(){lastTouch=Date.now();try{localStorage.setItem(IDLE_KEY,String(lastTouch))}catch{}}
+async function expireForIdle(){if(idleSigningOut||!auth)return;idleSigningOut=true;clearInterval(idleTimer);try{await auth.signOut()}catch(e){}try{localStorage.removeItem(IDLE_KEY)}catch{}showGate();setMode("signin");showError("You were signed out after 30 minutes of inactivity. Please sign in again.");idleSigningOut=false}
+function checkIdle(){if(gate.hidden&&Date.now()-Math.max(lastTouch,readLastTouch())>=IDLE_LIMIT)expireForIdle()}
+function startIdleTimer(){clearInterval(idleTimer);if(gate.hidden){if(!readLastTouch())saveLastTouch();idleTimer=setInterval(checkIdle,15000)}}
+function recordActivity(){if(gate.hidden){saveLastTouch()}}
+async function getVerifiedSession(){let last;for(let i=0;i<4;i++){try{const r=await auth.getSession();if(r?.error)throw r.error;const data=r?.data;const session=data?.session||data;if(session?.user)return session;last=r}catch(e){last=e}if(i<3)await new Promise(resolve=>setTimeout(resolve,500*(i+1)))}if(last)console.warn("Session check did not return an active user:",last);return null}
 try{
  const {createAuthClient}=await import("https://esm.sh/@neon/auth");
  auth=createAuthClient(AUTH_URL);
- const result=await auth.getSession();
- const session=result?.data?.session||result?.data;
- if(session?.user){hideGate()}else{showGate()}
+ const session=await getVerifiedSession();
+ if(session?.user){const previous=readLastTouch();if(previous&&Date.now()-previous>=IDLE_LIMIT){await expireForIdle()}else{if(!previous)saveLastTouch();hideGate();startIdleTimer()}}else{showGate();setMode("signin")}
 }catch(e){showGate();showError("Secure sign-in service could not be reached. Check your connection and reload.")}
+["pointerdown","keydown","touchstart","mousemove","wheel"].forEach(ev=>window.addEventListener(ev,recordActivity,{passive:true}));
 form.addEventListener("submit",async e=>{
  e.preventDefault();if(!auth){showError("Authentication service is unavailable. Please reload the page.");return}
  err.classList.remove("show");submit.disabled=true;submit.textContent=mode==="signup"?"Creating account…":"Signing in…";
- const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value;
+ const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value,action=mode;
  try{
-  const result=mode==="signup"?await auth.signUp.email({email,password,name:document.getElementById("authName").value.trim()||email.split("@")[0]}):await auth.signIn.email({email,password});
+  const result=action==="signup"?await auth.signUp.email({email,password,name:document.getElementById("authName").value.trim()||email.split("@")[0]}):await auth.signIn.email({email,password});
   if(result?.error)throw new Error(result.error.message||"Authentication failed.");
   if(result?.data?.redirect===true){return}
-  if(result?.data?.user||result?.data?.session||mode==="signin"){
-   // Keep the existing app instance alive: a full reload can race Neon Auth
-   // session persistence and make a successful sign-in look like a logout.
-   hideGate();
-   document.body.style.overflow="";
-   return;
-  }
-  const check=await auth.getSession();
-  if(check?.error)throw new Error(check.error.message||"Could not verify your session.");
-  const session=check?.data?.session||check?.data;
-  if(session?.user){hideGate();document.body.style.overflow=""}
-  else{setMode("signin");showError("Your account was created, but no active session was returned. Please sign in with the same email and password.")}
+  const session=await getVerifiedSession();
+  if(session?.user){saveLastTouch();hideGate();startIdleTimer();return}
+  setMode("signin");showError(action==="signup"?"Account created, but a persistent session was not confirmed. Please sign in.":"Sign-in was not saved as a persistent session. Please try again; if it repeats, check browser cookie settings.");
  }catch(e){const message=e?.message||e?.cause?.message||"Unable to sign in. Please try again.";showError(message)}finally{submit.disabled=false;submit.textContent=mode==="signup"?"Create account":"Sign in securely"}
 });
 document.getElementById("authToggle").onclick=()=>setMode("signup");
-document.getElementById("logoutBtn")?.addEventListener("click",async()=>{try{await auth.signOut()}finally{showGate();setMode("signin")}});
+document.getElementById("logoutBtn")?.addEventListener("click",async()=>{clearInterval(idleTimer);try{await auth.signOut()}finally{try{localStorage.removeItem(IDLE_KEY)}catch{}showGate();setMode("signin")}});
 </script>
 </body></html>
