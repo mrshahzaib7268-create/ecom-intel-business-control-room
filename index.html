@@ -552,13 +552,19 @@ try{
 ["pointerdown","keydown","touchstart","mousemove","wheel"].forEach(ev=>window.addEventListener(ev,recordActivity,{passive:true}));
 form.addEventListener("submit",async e=>{
  e.preventDefault();if(!auth){showError("Authentication service is unavailable. Please reload the page.");return}
- err.classList.remove("show","success");submit.disabled=true;
+ err.classList.remove("show","success");submit.disabled=true;submit.textContent=mode==="forgot"?"Sending reset link…":mode==="reset"?"Updating password…":"Signing in…";
  const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value,action=mode;
  try{
   if(action==="forgot"){const result=await auth.requestPasswordReset({email,redirectTo:window.location.origin+window.location.pathname});if(result?.error)throw new Error(result.error.message||"Could not send reset email.");err.textContent="If an account exists for this email, a password reset link has been sent. Please check your inbox.";err.classList.add("show","success");return}
   if(action==="reset"){const token=new URLSearchParams(window.location.search).get("token");if(!token)throw new Error("Password reset link is missing or expired. Request a new link.");const result=await auth.resetPassword({newPassword:password,token});if(result?.error)throw new Error(result.error.message||"Could not update password.");history.replaceState({},document.title,window.location.pathname);document.getElementById("authPassword").value="";setMode("signin");err.textContent="Password updated successfully. Please sign in with your new password.";err.classList.add("show","success");return}
-  const result=await auth.signIn.email({email,password});if(result?.error)throw new Error(result.error.message||"Authentication failed.");const signedInUser=result?.data?.user||result?.user||result?.data?.session?.user||result?.session?.user;if(signedInUser){showAdminAccess(signedInUser);saveLastTouch();hideGate();startIdleTimer();return}const session=await getVerifiedSession();if(session?.user){showAdminAccess(session.user);saveLastTouch();hideGate();startIdleTimer();return}showError("Sign-in was not saved as a persistent session. Please try again; if it repeats, check browser cookie settings.");
- }catch(e){showError(e?.message||e?.cause?.message||"Unable to complete this request. Please try again.")}finally{submit.disabled=false;submit.textContent=mode==="reset"?"Update password":mode==="forgot"?"Send reset link":"Sign in securely"}
+  const result=await auth.signIn.email({email,password});
+  if(result?.error)throw new Error(result.error.message||"Authentication failed.");
+  const signedInUser=result?.data?.user||result?.user||result?.data?.session?.user||result?.session?.user;
+  if(signedInUser){showAdminAccess(signedInUser);saveLastTouch();hideGate();startIdleTimer();return}
+  const session=await getVerifiedSession();
+  if(session?.user){showAdminAccess(session.user);saveLastTouch();hideGate();startIdleTimer();return}
+  showError("Sign-in was not saved as a persistent session. Please try again. If it repeats, check browser cookie settings.");
+ }catch(e){const message=e?.message||e?.cause?.message||"Unable to sign in. Please try again.";showError(message)}finally{submit.disabled=false;submit.textContent=mode==="reset"?"Update password":mode==="forgot"?"Send reset link":"Sign in securely"}
 });
 document.getElementById("authToggle").onclick=()=>setMode("forgot");
 document.getElementById("logoutBtn")?.addEventListener("click",async()=>{clearInterval(idleTimer);try{await auth.signOut()}finally{try{localStorage.removeItem(IDLE_KEY)}catch{}showGate();setMode("signin")}});
