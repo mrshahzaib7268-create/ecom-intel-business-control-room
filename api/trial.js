@@ -37,6 +37,10 @@ export default async function handler(req, res) {
     }
 
     if (req.method === "GET") {
+      if (caller.isAdmin && req.query?.all === "1") {
+        const all = await sql`SELECT user_id, starts_at, ends_at FROM public.user_trials ORDER BY starts_at DESC`;
+        return res.status(200).json({ trials: all });
+      }
       const rows = await sql`SELECT starts_at, ends_at FROM public.user_trials WHERE user_id = ${caller.id}::uuid LIMIT 1`;
       if (!rows.length) return res.status(200).json({ active: true, trialRequired: false, legacyOrUninitialized: true });
       const startsAt = new Date(rows[0].starts_at);
