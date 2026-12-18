@@ -545,8 +545,8 @@ form.addEventListener("submit",async e=>{
  try{
   const result=action==="signup"?await auth.signUp.email({email,password,name:document.getElementById("authName").value.trim()||email.split("@")[0]}):await auth.signIn.email({email,password});
   if(result?.error)throw new Error(result.error.message||"Authentication failed.");
-  if(result?.data?.redirect===true){return}
-  if(result?.data?.user){showAdminAccess(result.data.user);await applyTrialGate();saveLastTouch();hideGate();startIdleTimer();return}
+  const signedInUser=result?.data?.user||result?.user||result?.data?.session?.user||result?.session?.user;
+  if(signedInUser){showAdminAccess(signedInUser);await applyTrialGate();saveLastTouch();hideGate();startIdleTimer();return}
   const session=await getVerifiedSession();
   if(session?.user){showAdminAccess(session.user);await applyTrialGate();saveLastTouch();hideGate();startIdleTimer();return}
   setMode("signin");showError(action==="signup"?"Account created, but a persistent session was not confirmed. Please sign in.":"Sign-in was not saved as a persistent session. Please try again; if it repeats, check browser cookie settings.");
