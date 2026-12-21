@@ -421,7 +421,7 @@ canvas{max-width:100%!important}svg text{font-family:Inter,ui-sans-serif,system-
     <div class="auth-field" id="authPasswordWrap"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" required minlength="8" placeholder="Enter your password"></div>
     <button class="auth-submit" id="authSubmit" type="submit">Sign in securely</button>
    </form>
-   <div class="auth-switch" id="authSwitch">Forgot your password? <button type="button" id="authToggle">Reset password</button></div>
+   <div class="auth-switch" id="authSwitch" hidden></div>
    <div class="auth-security">Secure email and password authentication · Your session is checked when this page opens.</div>
   </section>
  </div>
@@ -637,7 +637,7 @@ let showAdminAccess=null;
 function showError(message){err.textContent=message;err.classList.add("show")}
 function hideGate(){gate.hidden=true;document.body.style.overflow=""}
 function showGate(){gate.hidden=false;document.body.style.overflow="hidden"}
-function setMode(next){mode=next;err.classList.remove("show","success");const forgot=mode==="forgot",reset=mode==="reset";document.getElementById("authNameWrap").hidden=true;document.getElementById("authEmailWrap").hidden=reset;document.getElementById("authEmail").required=!reset;document.getElementById("authPasswordWrap").hidden=forgot;document.getElementById("authPassword").required=!forgot;document.getElementById("authPassword").autocomplete=reset?"new-password":"current-password";document.getElementById("authHeading").textContent=reset?"Set a new password":forgot?"Reset your password":"Welcome back";document.getElementById("authSub").textContent=reset?"Choose a new password for your ECOM INTEL account.":forgot?"Enter your account email and we’ll send you a secure password reset link.":"Sign in to access your ECOM INTEL workspace.";submit.textContent=reset?"Update password":forgot?"Send reset link":"Sign in securely";document.getElementById("authSwitch").innerHTML=mode==="signin"?"Forgot your password? <button type=\"button\" id=\"authToggle\">Reset password</button>":"Remembered your password? <button type=\"button\" id=\"authToggle\">Back to sign in</button>";document.getElementById("authToggle").onclick=()=>setMode(mode==="signin"?"forgot":"signin")}
+function setMode(next){mode="signin";next="signin";err.classList.remove("show","success");const forgot=mode==="forgot",reset=mode==="reset";document.getElementById("authNameWrap").hidden=true;document.getElementById("authEmailWrap").hidden=reset;document.getElementById("authEmail").required=!reset;document.getElementById("authPasswordWrap").hidden=forgot;document.getElementById("authPassword").required=!forgot;document.getElementById("authPassword").autocomplete=reset?"new-password":"current-password";document.getElementById("authHeading").textContent=reset?"Set a new password":forgot?"Reset your password":"Welcome back";document.getElementById("authSub").textContent=reset?"Choose a new password for your ECOM INTEL account.":forgot?"Enter your account email and we’ll send you a secure password reset link.":"Sign in to access your ECOM INTEL workspace.";submit.textContent=reset?"Update password":forgot?"Send reset link":"Sign in securely";document.getElementById("authSwitch").hidden=true}
 function readLastTouch(){try{return Number(localStorage.getItem(IDLE_KEY))||0}catch{return 0}}
 function saveLastTouch(){lastTouch=Date.now();try{localStorage.setItem(IDLE_KEY,String(lastTouch))}catch{}}
 async function expireForIdle(){if(idleSigningOut||!auth)return;idleSigningOut=true;clearInterval(idleTimer);try{await auth.signOut()}catch(e){}try{localStorage.removeItem(IDLE_KEY)}catch{}window.ecomIntelClearUser?.();showGate();setMode("signin");showError("You were signed out after 30 minutes of inactivity. Please sign in again.");idleSigningOut=false}
@@ -688,7 +688,7 @@ submit.disabled=false;
 }catch(e){showGate();hideEcomLoading();showError("Secure sign-in service could not be reached. Check your connection and reload.");submit.disabled=false}
 ["pointerdown","keydown","touchstart","mousemove","wheel"].forEach(ev=>window.addEventListener(ev,recordActivity,{passive:true}));
 
-document.getElementById("authToggle").onclick=()=>setMode("forgot");
+document.getElementById("authSwitch").hidden=true;
 document.getElementById("logoutBtn")?.addEventListener("click",async()=>{clearInterval(idleTimer);try{await auth.signOut()}finally{try{localStorage.removeItem(IDLE_KEY)}catch{}window.ecomIntelClearUser?.();showGate();setMode("signin")}});
 </script>
 </body></html>
