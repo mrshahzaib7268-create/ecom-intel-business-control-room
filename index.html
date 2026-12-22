@@ -657,7 +657,117 @@ tbody tr:hover{background:rgba(44,132,220,.09)!important}
 @media(max-width:900px){body:after{width:95vw;height:95vw;right:-45vw;top:-8vh}.exec-hero:after{opacity:.35;right:-100px}}
 @media(prefers-reduced-motion:no-preference){.nav button,.card,.btn{transition:all .2s ease}}
 </style>
-</head><body><div id="ecomLoadingOverlay" class="ecom-loading-overlay" role="status" aria-live="polite"><div class="ecom-loading-card"><span class="ecom-loading-spinner" aria-hidden="true"></span><div class="ecom-loading-copy"><strong id="ecomLoadingTitle">Restoring session</strong><span id="ecomLoadingMessage">Checking your secure session. Please wait…</span></div></div></div>
+<style id="eibcr-global-intelligence-premium">
+/* Ultra-premium Global Intelligence / Blue Glass visual layer */
+:root{
+ --bg:#050b18;--nav:#071326;--ink:#edf6ff;--muted:#9bb2ce;--line:rgba(107,177,255,.20);
+ --blue:#38a8ff;--green:#35d39a;--amber:#f5c66b;--red:#ff647c;
+}
+html{background:#050b18}
+body{
+ background:
+  radial-gradient(ellipse 58% 44% at 76% 4%,rgba(0,132,255,.22),transparent 70%),
+  radial-gradient(ellipse 42% 35% at 98% 68%,rgba(0,212,255,.10),transparent 72%),
+  radial-gradient(ellipse 34% 26% at 35% 100%,rgba(29,75,166,.16),transparent 74%),
+  linear-gradient(135deg,#030814 0%,#07152b 48%,#040a17 100%);
+ color:#edf6ff;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.52;
+ background-image:
+  linear-gradient(rgba(104,170,255,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(104,170,255,.045) 1px,transparent 1px);
+ background-size:48px 48px;
+ mask-image:linear-gradient(to bottom,black,transparent 88%);
+}
+.main{position:relative;isolation:isolate;background:transparent;min-height:100vh}
+.main:before{
+ content:"";position:fixed;z-index:-1;pointer-events:none;
+ width:min(64vw,900px);height:min(64vw,900px);min-width:520px;min-height:520px;
+ right:-8vw;top:34px;border-radius:50%;
+ background:
+  radial-gradient(ellipse at 32% 25%,rgba(117,220,255,.32),transparent 7%),
+  radial-gradient(ellipse at 68% 72%,rgba(0,126,255,.24),transparent 8%),
+  repeating-radial-gradient(ellipse at 50% 50%,transparent 0 34px,rgba(68,166,255,.12) 35px 36px,transparent 37px 66px),
+  repeating-linear-gradient(0deg,transparent 0 31px,rgba(78,168,255,.10) 32px 33px,transparent 34px 64px),
+  radial-gradient(circle at 35% 30%,#153e70 0%,#0b2a52 27%,#06172f 58%,#030a18 72%);
+ border:1px solid rgba(73,172,255,.22);
+ box-shadow:inset -38px -28px 85px rgba(0,0,0,.75),inset 15px 8px 48px rgba(65,177,255,.16),0 0 90px rgba(0,115,255,.12);
+ opacity:.26;filter:saturate(1.2);
+}
+.side{
+ background:linear-gradient(180deg,rgba(5,18,39,.98),rgba(3,10,24,.98));
+ border-right:1px solid rgba(75,165,255,.24);
+ box-shadow:12px 0 50px rgba(0,0,0,.34),inset -1px 0 rgba(120,195,255,.06);
+}
+.logo{color:#eaf7ff;text-shadow:0 0 22px rgba(35,165,255,.28)}
+.logo small{color:#8ecbff}
+.section{color:#71c7ff}
+.nav button{color:#a9bfd9;border-color:transparent}
+.nav button.active,.nav button:hover{
+ color:#fff;background:linear-gradient(105deg,rgba(0,135,255,.30),rgba(0,218,255,.09));
+ border-color:rgba(66,177,255,.34);box-shadow:inset 3px 0 #42b9ff,0 0 22px rgba(0,132,255,.12)
+}
+.top{
+ background:rgba(4,13,29,.84);backdrop-filter:blur(20px);
+ border-bottom:1px solid rgba(82,168,255,.20);color:#eaf5ff
+}
+.content{max-width:1840px}
+.head h1{color:#f2f8ff;text-shadow:0 0 24px rgba(52,159,255,.10)}
+.head p,.klabel,.small,.sub{color:#9db4d0}
+.card,.filters,.toolbar{
+ background:linear-gradient(145deg,rgba(12,31,58,.91),rgba(5,17,36,.94));
+ border:1px solid rgba(94,177,255,.20);
+ box-shadow:0 16px 42px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.035);
+ backdrop-filter:blur(12px)
+}
+.card{position:relative;overflow:hidden}
+.card:after{pointer-events:none}
+.kval{color:#f5faff;text-shadow:0 0 20px rgba(69,166,255,.12)}
+.field label{color:#9ab9d8}
+.field input,.field select{
+ background:#071a33;color:#eaf5ff;border-color:rgba(104,180,255,.25)
+}
+.btn{background:#0a1d38;color:#eaf5ff;border-color:rgba(104,180,255,.25)}
+.btn.primary{background:linear-gradient(110deg,#087bdc,#13b7e8);border-color:#28a9ff;box-shadow:0 6px 22px rgba(0,137,255,.22)}
+.btn.dark{background:#102b4c;border-color:#275b8b}
+.note{background:rgba(21,91,155,.18);border-color:rgba(76,166,255,.25);color:#b9ddff}
+.warn{background:rgba(153,101,24,.16);border-color:rgba(245,198,107,.25);color:#f5d99d}
+th{background:#0b203b;color:#91b5d8;border-bottom-color:rgba(107,177,255,.18)}
+td{color:#d9eaff;border-bottom-color:rgba(107,177,255,.10)}
+tbody tr:hover{background:rgba(40,139,226,.10)}
+.tag{background:rgba(58,139,255,.16);color:#a8d7ff}
+.good{background:rgba(53,211,154,.15);color:#62e6b5}
+.bad{background:rgba(255,100,124,.15);color:#ff91a3}
+.amber{background:rgba(245,198,107,.16);color:#ffda8c}
+.track{background:#102a49}
+.track i{background:linear-gradient(90deg,#1689ed,#35d8ed)}
+.exec-hero{
+ border-color:rgba(72,169,255,.28);
+ background:radial-gradient(ellipse at 78% 0%,rgba(0,145,255,.25),transparent 44%),linear-gradient(125deg,rgba(9,35,68,.96),rgba(4,15,34,.96));
+ box-shadow:0 18px 50px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.05)
+}
+.exec-eyebrow{color:#7bcaff}
+.exec-hero h1,.exec-section-head h2,.exec-panel-head h3{color:#f1f8ff}
+.exec-hero p,.exec-section-note{color:#9bb8d8}
+.exec-hero-meta{background:rgba(3,17,37,.58);border-color:rgba(102,184,255,.24);color:#c9e4ff}
+.exec-kpis .card,.exec-panel{
+ background:linear-gradient(150deg,rgba(13,37,68,.96),rgba(5,19,40,.97))!important;
+ border-color:rgba(91,177,255,.22)!important;
+ box-shadow:0 12px 34px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.04)!important
+}
+.exec-kpis .klabel{color:#a8c5e2}
+.exec-kpis .kval{color:#f5faff}
+.exec-panel th{background:#0a2444!important;color:#a7c9e9!important;border-bottom-color:rgba(107,177,255,.16)!important}
+.exec-panel td{color:#e0efff!important;border-bottom-color:rgba(107,177,255,.11)!important}
+.exec-panel tbody tr:hover{background:rgba(49,150,239,.10)!important}
+.exec-status-stack{background:#123052}
+.exec-city-track{background:#123052}
+.exec-city-track i{background:linear-gradient(90deg,#1389ef,#35d9e7)}
+.exec-chart-chip{color:#9fe5ff;background:rgba(0,153,255,.12);border-color:rgba(61,174,255,.24)}
+.exec-footer-note,.foot{color:#7799bd}
+@media(max-width:900px){.main:before{right:-55vw;top:110px;opacity:.14}}
+</style></head><body><div id="ecomLoadingOverlay" class="ecom-loading-overlay" role="status" aria-live="polite"><div class="ecom-loading-card"><span class="ecom-loading-spinner" aria-hidden="true"></span><div class="ecom-loading-copy"><strong id="ecomLoadingTitle">Restoring session</strong><span id="ecomLoadingMessage">Checking your secure session. Please wait…</span></div></div></div>
 <div id="ecom-auth-gate" hidden>
  <div class="auth-shell">
   <section class="auth-brand">
