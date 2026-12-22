@@ -411,6 +411,53 @@ canvas{max-width:100%!important}svg text{font-family:Inter,ui-sans-serif,system-
 @media(max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}.kpis>.card:first-child{grid-column:span 2!important}}
 @media(max-width:700px){.content{padding:16px 12px!important}.kpis{gap:10px!important}.kpis>.card{padding:14px!important;min-height:112px!important}.card{padding:14px!important}.head h1{font-size:23px!important}.head p{font-size:12px!important}.top{height:58px!important}}
 @media print{html,body{background:#fff!important;color:#111!important}.side,.top,.filters,.toolbar{display:none!important}.main{margin:0!important}.card,.tablewrap{background:#fff!important;color:#111!important;box-shadow:none!important}td,th{color:#111!important;background:#fff!important;border-color:#ddd!important}}
+
+/* Ultra-premium obsidian showcase — isolated design branch */
+:root{--bg:#09090b;--nav:#0b0b10;--ink:#f4f4f7;--muted:#9293a3;--line:rgba(255,255,255,.085);--blue:#9295ff;--green:#35e0a1;--amber:#f6c66a;--red:#fb7185}
+html{background:#09090b}
+body{background-color:#09090b!important;background-image:radial-gradient(ellipse 75% 42% at 72% -10%,rgba(91,92,255,.16),transparent 68%),radial-gradient(ellipse 45% 34% at 8% 42%,rgba(42,61,130,.10),transparent 72%),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px)!important;background-size:auto,auto,42px 42px,42px 42px!important;color:#f4f4f7!important}
+.side{background:rgba(10,10,15,.88)!important;border-right:1px solid rgba(255,255,255,.075)!important;box-shadow:10px 0 50px rgba(0,0,0,.28)!important;backdrop-filter:blur(22px)}
+.logo{color:#f7f7fb!important;text-shadow:0 0 24px rgba(129,140,248,.14)!important}
+.logo small{color:#a7a7bb!important}
+.section{color:#a5a6c8!important}
+.nav button{color:#a5a6b5!important;border-radius:10px!important}
+.nav button.active,.nav button:hover{background:linear-gradient(110deg,rgba(99,102,241,.17),rgba(255,255,255,.025))!important;border:1px solid rgba(129,140,248,.2)!important;color:#fff!important}
+.top{background:rgba(9,9,13,.76)!important;border-bottom:1px solid rgba(255,255,255,.075)!important;backdrop-filter:blur(20px)!important}
+.content{position:relative;z-index:1}
+.head h1,.exec-hero h1{color:#fafaff!important}
+.head p,.exec-hero p{color:#a1a1b2!important}
+.card,.filters,.toolbar,.exec-panel{background:linear-gradient(145deg,rgba(24,24,32,.88),rgba(15,15,21,.94))!important;border:1px solid rgba(255,255,255,.085)!important;border-radius:16px!important;box-shadow:0 18px 48px rgba(0,0,0,.27),inset 0 1px 0 rgba(255,255,255,.035)!important;backdrop-filter:blur(18px)}
+.exec-hero{background:radial-gradient(ellipse at 84% 0%,rgba(99,102,241,.2),transparent 45%),linear-gradient(120deg,rgba(25,25,39,.96),rgba(13,13,19,.96))!important;border-color:rgba(255,255,255,.09)!important;box-shadow:0 20px 55px rgba(0,0,0,.28)!important}
+.exec-kpis .card{background:linear-gradient(145deg,rgba(30,30,40,.9),rgba(16,16,23,.96))!important;border-color:rgba(255,255,255,.09)!important;box-shadow:0 14px 36px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.045)!important}
+.exec-kpis .card:first-child{border-top:1px solid rgba(255,255,255,.18)!important}
+.exec-kpis .kval{color:#f7f7fb!important}
+.exec-kpis .klabel,.klabel{color:#a5a5b5!important}
+.exec-kpis .sub,.sub,.small{color:#898a9b!important}
+.exec-panel{background:linear-gradient(150deg,rgba(25,25,34,.91),rgba(14,14,20,.96))!important}
+.exec-panel-head h3,.page .card h3{color:#f5f5fa!important}
+.exec-panel-head p,.exec-section-note{color:#9293a4!important}
+.exec-chart-chip{color:#77edbd!important;background:rgba(53,224,161,.09)!important;border-color:rgba(53,224,161,.2)!important}
+.exec-live-dot{background:#35e0a1!important;box-shadow:0 0 0 4px rgba(53,224,161,.12),0 0 18px rgba(53,224,161,.65)!important}
+.field label{color:#a4a4b4!important}
+.field input,.field select{background:rgba(9,9,14,.88)!important;color:#f4f4f7!important;border:1px solid rgba(255,255,255,.11)!important}
+.btn{background:rgba(35,35,46,.86)!important;color:#e9e9f1!important;border:1px solid rgba(255,255,255,.1)!important}
+.btn.primary{background:linear-gradient(110deg,#818cf8,#6366f1)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 7px 22px rgba(99,102,241,.2)!important}
+.btn:hover{border-color:rgba(165,180,252,.42)!important}
+table{color:#ededf3!important}
+th{background:#15151d!important;color:#a5a5b5!important;border-bottom-color:rgba(255,255,255,.09)!important}
+td{color:#dedee8!important;border-bottom-color:rgba(255,255,255,.065)!important}
+tbody tr:hover{background:rgba(129,140,248,.055)!important}
+.tag,.pill{background:rgba(255,255,255,.06)!important;color:#d7d7e2!important;border-color:rgba(255,255,255,.08)!important}
+.tag.good{background:rgba(53,224,161,.11)!important;color:#70eabb!important;border-color:rgba(53,224,161,.2)!important}
+.tag.bad{background:rgba(251,113,133,.11)!important;color:#ff9aa9!important;border-color:rgba(251,113,133,.2)!important}
+.tag.amber{background:rgba(246,198,106,.1)!important;color:#f6d58d!important;border-color:rgba(246,198,106,.2)!important}
+.track,.exec-city-track{background:rgba(255,255,255,.075)!important}
+.track i,.exec-city-track i{background:linear-gradient(90deg,#818cf8,#35e0a1)!important}
+.note{background:rgba(99,102,241,.09)!important;border-color:rgba(129,140,248,.17)!important;color:#c7c8ee!important}
+.note.warn{background:rgba(246,198,106,.08)!important;border-color:rgba(246,198,106,.17)!important;color:#f2d99c!important}
+.uploadzone{background:rgba(15,15,22,.78)!important;border-color:rgba(165,180,252,.25)!important;color:#e9e9f2!important}
+.footer,.exec-footer-note{color:#747487!important}
+@media(max-width:700px){body{background-size:auto,auto,34px 34px,34px 34px!important}}
 </style>
 </head><body><div id="ecomLoadingOverlay" class="ecom-loading-overlay" role="status" aria-live="polite"><div class="ecom-loading-card"><span class="ecom-loading-spinner" aria-hidden="true"></span><div class="ecom-loading-copy"><strong id="ecomLoadingTitle">Restoring session</strong><span id="ecomLoadingMessage">Checking your secure session. Please wait…</span></div></div></div>
 <div id="ecom-auth-gate" hidden>
