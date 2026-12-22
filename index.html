@@ -513,6 +513,42 @@ tbody tr:hover{background:rgba(146,149,255,.07)!important}
 .footer{color:#708099!important}
 button:focus-visible,a:focus-visible{outline:2px solid #9295ff!important;outline-offset:3px}
 @media(max-width:900px){.side{box-shadow:18px 0 50px rgba(0,0,0,.4)}.top{height:58px}.content{padding:16px 12px!important}.card{padding:15px!important}.kpis{gap:9px}}
+
+/* Consistent outcome colors: Date-wise and City-wise performance tables */
+#dailyTable tbody td:nth-child(4),
+#cityTable tbody td:nth-child(4),
+#cityDailyTable tbody td:nth-child(5){
+  color:#35D39A!important;
+  background:rgba(53,211,154,.09)!important;
+  font-weight:800!important;
+}
+#dailyTable tbody td:nth-child(5),
+#cityTable tbody td:nth-child(5),
+#cityDailyTable tbody td:nth-child(6){
+  color:#F5C66B!important;
+  background:rgba(245,198,107,.09)!important;
+  font-weight:800!important;
+}
+#dailyTable tbody td:nth-child(6),
+#cityTable tbody td:nth-child(6),
+#cityDailyTable tbody td:nth-child(7){
+  color:#FF647C!important;
+  background:rgba(255,100,124,.09)!important;
+  font-weight:800!important;
+}
+#dailyTable tbody td:nth-child(7),
+#cityTable tbody td:nth-child(7),
+#cityDailyTable tbody td:nth-child(8){
+  color:#72BAFF!important;
+  background:rgba(114,186,255,.09)!important;
+  font-weight:800!important;
+}
+#dailyTable tbody tr:last-child td:nth-child(4),
+#dailyTable tbody tr:last-child td:nth-child(5),
+#dailyTable tbody tr:last-child td:nth-child(6),
+#dailyTable tbody tr:last-child td:nth-child(7){
+  border-top:1px solid rgba(255,255,255,.2)!important;
+}
 </style></head><body><div id="ecomLoadingOverlay" class="ecom-loading-overlay" role="status" aria-live="polite"><div class="ecom-loading-card"><span class="ecom-loading-spinner" aria-hidden="true"></span><div class="ecom-loading-copy"><strong id="ecomLoadingTitle">Restoring session</strong><span id="ecomLoadingMessage">Checking your secure session. Please wait…</span></div></div></div>
 <div id="ecom-auth-gate" hidden>
  <div class="auth-shell">
