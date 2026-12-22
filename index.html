@@ -412,7 +412,38 @@ canvas{max-width:100%!important}svg text{font-family:Inter,ui-sans-serif,system-
 @media(max-width:700px){.content{padding:16px 12px!important}.kpis{gap:10px!important}.kpis>.card{padding:14px!important;min-height:112px!important}.card{padding:14px!important}.head h1{font-size:23px!important}.head p{font-size:12px!important}.top{height:58px!important}}
 @media print{html,body{background:#fff!important;color:#111!important}.side,.top,.filters,.toolbar{display:none!important}.main{margin:0!important}.card,.tablewrap{background:#fff!important;color:#111!important;box-shadow:none!important}td,th{color:#111!important;background:#fff!important;border-color:#ddd!important}}
 </style>
-</head><body><div id="ecomLoadingOverlay" class="ecom-loading-overlay" role="status" aria-live="polite"><div class="ecom-loading-card"><span class="ecom-loading-spinner" aria-hidden="true"></span><div class="ecom-loading-copy"><strong id="ecomLoadingTitle">Restoring session</strong><span id="ecomLoadingMessage">Checking your secure session. Please wait…</span></div></div></div>
+<style id="eibcr-violet-night-production">
+/* Premium Violet Night dashboard theme — production visual layer */
+:root{--bg:#090817;--nav:#070615;--ink:#f4f0ff;--muted:#a29bbd;--line:rgba(171,137,255,.13);--blue:#a879ff}
+html{background:#090817}
+body{color:#f4f0ff;background:radial-gradient(ellipse 48% 34% at 74% 0%,rgba(112,52,190,.16),transparent 72%),radial-gradient(ellipse 36% 28% at 98% 76%,rgba(76,45,145,.10),transparent 74%),linear-gradient(145deg,#090817 0%,#0d0b20 52%,#090817 100%)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.20;background-image:linear-gradient(rgba(174,139,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(174,139,255,.035) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 82%)}
+.main{background:transparent;min-height:100vh}
+.side{background:linear-gradient(180deg,#080718,#070615);border-right:1px solid rgba(164,126,255,.12);box-shadow:10px 0 38px rgba(0,0,0,.24)}
+.logo{color:#f4edff;text-shadow:0 0 18px rgba(168,119,255,.18)}.logo small{color:#a99bc9}.section{color:#82769f}
+.nav button{color:#aaa3c0;border:1px solid transparent;border-radius:8px;transition:background .18s ease,border-color .18s ease,color .18s ease}
+.nav button.active,.nav button:hover{color:#fff;background:linear-gradient(100deg,rgba(151,83,238,.32),rgba(106,66,190,.14));border-color:rgba(181,133,255,.23);box-shadow:inset 3px 0 #b47aff,0 5px 20px rgba(91,45,155,.12)}
+.top{background:rgba(10,8,27,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(167,130,255,.13);color:#eee9ff}
+.content{max-width:1800px;padding:25px clamp(14px,2vw,32px)}
+.head h1{color:#f5f1ff;letter-spacing:-.045em}.head p,.klabel,.small,.sub{color:#a29bbd}
+.card,.filters,.toolbar{background:linear-gradient(145deg,rgba(26,23,49,.96),rgba(20,18,39,.98));border:1px solid rgba(173,145,255,.12);border-radius:13px;box-shadow:0 12px 32px rgba(0,0,0,.20),inset 0 1px rgba(255,255,255,.018)}
+.card{padding:18px}.kval{color:#fbf9ff}
+.field label{color:#a9a0c5}.field input,.field select{background:#15122b;color:#f2edff;border-color:rgba(173,145,255,.18)}
+.btn{background:#1a1733;color:#eee9ff;border-color:rgba(173,145,255,.18)}.btn.primary{background:linear-gradient(110deg,#9b5de5,#7c4dce);border-color:#a56bef;color:white;box-shadow:0 5px 18px rgba(132,76,211,.22)}.btn.dark{background:#242044;border-color:#39305e;color:#f7f2ff}
+.note{background:rgba(115,77,190,.13);border-color:rgba(169,128,255,.20);color:#d6c8f7}.warn{background:rgba(157,112,37,.13);border-color:rgba(245,198,107,.20);color:#f1d69b}
+th{background:#1b1834;color:#a9a0c5;border-bottom-color:rgba(173,145,255,.12)}td{color:#e4def5;border-bottom-color:rgba(173,145,255,.08)}tbody tr:hover{background:rgba(150,105,226,.075)}
+.tag{background:rgba(145,104,226,.15);color:#c9b2ff}.good{background:rgba(53,211,154,.14);color:#65e6b8}.bad{background:rgba(255,100,124,.14);color:#ff91a3}.amber{background:rgba(245,198,107,.14);color:#f7d68e}
+.track{background:#302a4b}.track i{background:linear-gradient(90deg,#9a63ec,#c084fc)}
+.exec-hero{background:radial-gradient(ellipse at 80% 0%,rgba(156,91,231,.18),transparent 46%),linear-gradient(125deg,#211a3b,#15122b 72%);border-color:rgba(180,139,255,.16);box-shadow:0 14px 38px rgba(0,0,0,.22)}
+.exec-eyebrow{color:#c69aff}.exec-hero h1,.exec-section-head h2,.exec-panel-head h3{color:#f5f0ff}.exec-hero p,.exec-section-note{color:#aaa1c5}
+.exec-hero-meta{background:rgba(10,8,27,.38);border-color:rgba(173,145,255,.16);color:#d5c9ef}
+.exec-kpis .card,.exec-panel{background:linear-gradient(145deg,#211d3b,#19162f)!important;border-color:rgba(173,145,255,.14)!important;box-shadow:0 10px 28px rgba(0,0,0,.19)!important}
+.exec-kpis .klabel{color:#aaa1c5}.exec-kpis .kval{color:#fbf9ff}
+.exec-panel th{background:#211d3b!important;color:#aaa1c5!important;border-bottom-color:rgba(173,145,255,.12)!important}.exec-panel td{color:#e8e1f7!important;border-bottom-color:rgba(173,145,255,.09)!important}.exec-panel tbody tr:hover{background:rgba(163,115,241,.08)!important}
+.exec-status-stack,.exec-city-track{background:#332b50}.exec-city-track i{background:linear-gradient(90deg,#8b5bd6,#bd83fa)}
+.exec-chart-chip{color:#d9bdff;background:rgba(151,91,229,.14);border-color:rgba(183,137,255,.20)}.exec-footer-note{color:#827a9d}
+@media(max-width:900px){.content{padding:15px 11px}}
+</style></head><body><div id="ecomLoadingOverlay" class="ecom-loading-overlay" role="status" aria-live="polite"><div class="ecom-loading-card"><span class="ecom-loading-spinner" aria-hidden="true"></span><div class="ecom-loading-copy"><strong id="ecomLoadingTitle">Restoring session</strong><span id="ecomLoadingMessage">Checking your secure session. Please wait…</span></div></div></div>
 <div id="ecom-auth-gate" hidden>
  <div class="auth-shell">
   <section class="auth-brand">
