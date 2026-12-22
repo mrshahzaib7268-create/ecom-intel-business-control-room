@@ -458,6 +458,20 @@ tbody tr:hover{background:rgba(129,140,248,.055)!important}
 .uploadzone{background:rgba(15,15,22,.78)!important;border-color:rgba(165,180,252,.25)!important;color:#e9e9f2!important}
 .footer,.exec-footer-note{color:#747487!important}
 @media(max-width:700px){body{background-size:auto,auto,34px 34px,34px 34px!important}}
+/* Implemented premium chart and executive surface details */
+.exec-hero{background:radial-gradient(ellipse at 82% 0%,rgba(99,112,210,.22),transparent 44%),radial-gradient(ellipse at 8% 100%,rgba(53,211,154,.08),transparent 38%),linear-gradient(125deg,#111b2d,#0c1423 74%);border-color:rgba(169,186,220,.18);box-shadow:0 20px 55px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.035)}
+.exec-hero-meta{border-color:rgba(169,186,220,.2);background:rgba(8,13,24,.5)}
+.exec-live-dot{background:#35d39a;box-shadow:0 0 0 4px rgba(53,211,154,.12),0 0 16px rgba(53,211,154,.5)}
+.exec-kpis .card{background:linear-gradient(145deg,rgba(24,36,59,.98),rgba(14,23,40,.98));border-color:rgba(169,186,220,.17);box-shadow:0 14px 34px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035)}
+.exec-kpis .card:before{content:'';position:absolute;inset:auto 12px 0;height:1px;background:linear-gradient(90deg,transparent,rgba(124,140,255,.5),rgba(53,211,154,.42),transparent)}
+.exec-panel{background:linear-gradient(155deg,rgba(22,34,56,.98),rgba(12,20,36,.99))!important;border-color:rgba(169,186,220,.17)!important;box-shadow:0 16px 38px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.025)!important}
+.exec-panel-head{padding-bottom:11px;border-bottom:1px solid rgba(169,186,220,.1)}
+.exec-chart-chip{color:#a8f0d1;background:rgba(53,211,154,.09);border-color:rgba(53,211,154,.2)}
+.exec-city-track{background:rgba(139,158,190,.13)}
+.exec-city-track i{background:linear-gradient(90deg,#7b8cff,#48d9ae)}
+#overviewShipmentTrend{padding:4px 2px 0}
+#overviewShipmentTrend svg{overflow:visible}
+@media(max-width:700px){.exec-hero{flex-direction:column}.exec-hero-meta{white-space:normal}}
 </style>
 </head><body><div id="ecomLoadingOverlay" class="ecom-loading-overlay" role="status" aria-live="polite"><div class="ecom-loading-card"><span class="ecom-loading-spinner" aria-hidden="true"></span><div class="ecom-loading-copy"><strong id="ecomLoadingTitle">Restoring session</strong><span id="ecomLoadingMessage">Checking your secure session. Please wait…</span></div></div></div>
 <div id="ecom-auth-gate" hidden>
@@ -794,17 +808,3 @@ document.getElementById("authSwitch").hidden=true;
 document.getElementById("logoutBtn")?.addEventListener("click",async()=>{clearInterval(idleTimer);try{await auth.signOut()}finally{try{localStorage.removeItem(IDLE_KEY)}catch{}window.ecomIntelClearUser?.();showGate();setMode("signin")}});
 </script>
 </body></html>
-/* Implemented premium chart and executive surface details */
-.exec-hero{background:radial-gradient(ellipse at 82% 0%,rgba(99,112,210,.22),transparent 44%),radial-gradient(ellipse at 8% 100%,rgba(53,211,154,.08),transparent 38%),linear-gradient(125deg,#111b2d,#0c1423 74%);border-color:rgba(169,186,220,.18);box-shadow:0 20px 55px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.035)}
-.exec-hero-meta{border-color:rgba(169,186,220,.2);background:rgba(8,13,24,.5)}
-.exec-live-dot{background:#35d39a;box-shadow:0 0 0 4px rgba(53,211,154,.12),0 0 16px rgba(53,211,154,.5)}
-.exec-kpis .card{background:linear-gradient(145deg,rgba(24,36,59,.98),rgba(14,23,40,.98));border-color:rgba(169,186,220,.17);box-shadow:0 14px 34px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035)}
-.exec-kpis .card:before{content:'';position:absolute;inset:auto 12px 0;height:1px;background:linear-gradient(90deg,transparent,rgba(124,140,255,.5),rgba(53,211,154,.42),transparent)}
-.exec-panel{background:linear-gradient(155deg,rgba(22,34,56,.98),rgba(12,20,36,.99))!important;border-color:rgba(169,186,220,.17)!important;box-shadow:0 16px 38px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.025)!important}
-.exec-panel-head{padding-bottom:11px;border-bottom:1px solid rgba(169,186,220,.1)}
-.exec-chart-chip{color:#a8f0d1;background:rgba(53,211,154,.09);border-color:rgba(53,211,154,.2)}
-.exec-city-track{background:rgba(139,158,190,.13)}
-.exec-city-track i{background:linear-gradient(90deg,#7b8cff,#48d9ae)}
-#overviewShipmentTrend{padding:4px 2px 0}
-#overviewShipmentTrend svg{overflow:visible}
-@media(max-width:700px){.exec-hero{flex-direction:column}.exec-hero-meta{white-space:normal}}
