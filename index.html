@@ -446,6 +446,10 @@ th{background:#1b1834;color:#a9a0c5;border-bottom-color:rgba(173,145,255,.12)}td
 .status-return-pending{color:#ff9aa5!important}
 .status-cancelled{color:#365bce!important}
 </style></head><body><div id="ecomLoadingOverlay" class="ecom-loading-overlay" role="status" aria-live="polite"><div class="ecom-loading-card"><span class="ecom-loading-spinner" aria-hidden="true"></span><div class="ecom-loading-copy"><strong id="ecomLoadingTitle">Restoring session</strong><span id="ecomLoadingMessage">Checking your secure session. Please wait…</span></div></div></div>
+<script>
+/* Restore the same visible workspace on browser refresh. */
+(()=>{try{const s=JSON.parse(sessionStorage.getItem('ecom_intel_reload_view_v1')||'null');if(s&&s.authenticated===true){document.documentElement.dataset.ecomReloadAuthenticated='1';}else{document.documentElement.dataset.ecomReloadAuthenticated='0';}}catch{document.documentElement.dataset.ecomReloadAuthenticated='0';}})();
+</script>
 <div id="ecom-auth-gate">
  <div class="auth-shell">
   <section class="auth-brand">
@@ -714,6 +718,32 @@ document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>withEcomLoadin
 $('menu').onclick=()=>$('side').classList.toggle('open');
 window.exportDaily=exportDaily;window.exportCity=exportCity;window.exportCourier=exportCourier;window.exportCityDaily=exportCityDaily;window.exportAgeing=exportAgeing;window.exportReasons=exportReasons;
 setDates();F={from:$('from').value,to:$('to').value,courier:'All Couriers',account:'All Accounts',city:'All Cities',status:'All Statuses',province:'All Provinces',area:'All Areas',orderType:'All Order Types'};render();
+/* Persist only the current screen identity, never private shipment data. */
+try{
+ const reloadState=JSON.parse(sessionStorage.getItem('ecom_intel_reload_view_v1')||'null');
+ if(reloadState&&reloadState.page){
+  const target=document.getElementById(reloadState.page);
+  if(target&&target.classList.contains('page')){
+   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+   target.classList.add('active');
+   const key=reloadState.page.replace(/^p-/,'');
+   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.p===key));
+   const activeNav=document.querySelector('.nav button.active');
+   if(activeNav)$('crumb').textContent=activeNav.textContent.trim();
+  }
+ }
+}catch(e){console.warn('Could not restore last workspace view:',e)}
+window.addEventListener('pagehide',()=>{
+ try{
+  const active=document.querySelector('.page.active');
+  const gate=document.getElementById('ecom-auth-gate');
+  sessionStorage.setItem('ecom_intel_reload_view_v1',JSON.stringify({
+   authenticated:!!gate?.hidden,
+   page:gate?.hidden?(active?.id||'p-overview'):'p-overview'
+  }));
+ }catch(e){}
+});
+
 // Filter selections are staged until the Apply filters button is pressed.
 // Private data is restored after authentication identifies the account.
 </script>
