@@ -885,6 +885,7 @@ form.addEventListener("submit",async e=>{
 try{
  const {createAuthClient}=await import("https://esm.sh/@neon/auth");
  auth=createAuthClient(AUTH_URL);
+ window.ecomIntelGetAdviceToken=async()=>{const r=await auth.getSession();if(r?.error)throw r.error;const d=r?.data||{};return d.session?.token||d.token||null};
  const adminNav=document.getElementById("adminNav"),adminPage=document.getElementById("p-admin");
  let currentAuthUser=null,adminUsers=[];
  function isAdmin(u){return !!u&&String(u.role||"").split(",").includes("admin")}
@@ -957,6 +958,67 @@ function canvas(){if($('eibcrTelemetryCanvas'))return;const c=document.createEle
 window.ecomIntelV2Refresh=refresh;
 function boot(){const ov=$('p-overview');if(!ov||$('ecomIntelV2Ops'))return;const foot=ov.querySelector('.exec-footer-note');const wrap=document.createElement('div');wrap.id='ecomIntelV2Ops';wrap.className='v2-ops';wrap.innerHTML='<div class="v2-alert" id="v2Alert"><span class="v2-alert-dot"></span><b>PRIORITY WATCH</b><span id="v2AlertText">Import reports to calculate aged shipment exceptions.</span><button type="button" id="v2AlertToggle">Hide</button></div><div class="v2-grid"><section class="v2-panel"><div class="v2-panel-head"><div><small>DATA SCIENCE / SLA</small><h3>Predictive SLA Breach Forecast</h3><p>Requires historical snapshots and configured SLA targets.</p></div><span class="v2-chip">MODEL NOT CONNECTED</span></div><div class="v2-empty"><b>Forecast unavailable</b><p>Current imports do not provide future scan events or a validated SLA target. Connect courier event history for a 7-day forecast and confidence interval.</p></div></section><section class="v2-panel"><div class="v2-panel-head"><div><small>REGIONAL INTELLIGENCE</small><h3>City Performance Matrix</h3><p>Ranked from selected imported shipment records.</p></div><span class="v2-chip">FILTERED DATA</span></div><div id="v2CityMatrix"><div class="v2-empty">Import reports to view city performance.</div></div></section></div><section class="v2-panel"><div class="v2-panel-head"><div><small>OPERATIONAL CONTROL / EXCEPTIONS</small><h3>Dispatch & Compliance Worklist</h3><p>Exposure index is an ageing proxy, not a contractual SLA risk score.</p></div><span class="v2-chip" id="v2DispatchCount">0 RECORDS</span></div><div class="v2-table-controls"><input id="v2DispatchSearch" type="search" placeholder="Search tracking, city, account…"><div class="v2-status-chips"><button class="active" data-v2-status="All">All</button><button data-v2-status="Pending">Pending</button><button data-v2-status="Return Pending">Return pending</button><button data-v2-status="Returned">Returned</button><button data-v2-status="Delivered">Delivered</button></div></div><div class="tablewrap v2-table-wrap"><table id="v2DispatchTable"><thead><tr><th data-sort="tracking">Tracking ID ↕</th><th data-sort="account">Account ↕</th><th data-sort="courier">Courier ↕</th><th data-sort="city">Destination ↕</th><th data-sort="outcome">Stage ↕</th><th data-sort="age">Age (hrs) ↕</th><th>Exposure index</th><th>Action</th></tr></thead><tbody id="v2DispatchBody"><tr><td colspan="8">Import reports to populate worklist.</td></tr></tbody></table></div><div class="v2-table-foot"><span id="v2PageInfo">No records</span><div><button id="v2Prev" type="button">Previous</button><button id="v2Next" type="button">Next</button></div></div></section><div class="v2-footnote">Imported snapshot analytics · Live courier API, rider notes, shipper advice history and automated forecast are not represented as connected.</div></div><div id="v2DetailDrawer" class="v2-drawer-backdrop" hidden><aside class="v2-drawer"><div class="v2-drawer-head"><div><small>SHIPMENT INSPECTOR</small><h3 id="v2DrawerTitle">Shipment details</h3></div><button type="button" id="v2DrawerClose">×</button></div><div id="v2DrawerBody"></div><p class="v2-drawer-note">Only fields present in imported reports are shown. Full scan timeline, rider notes and shipper advice history require source events.</p></aside></div>';if(foot)foot.before(wrap);else ov.appendChild(wrap);const h=document.querySelector('.exec-hero h1'),p=document.querySelector('.exec-hero p'),ey=document.querySelector('.exec-eyebrow');if(h)h.textContent='ECOM INTEL // CONTROL ROOM';if(p)p.textContent='Executive command surface for shipment performance, courier operations and regional exposure.';if(ey)ey.textContent='ECOM INTEL / CONTROL ROOM / V2.0';toolbar();bind();canvas();if(window.CURRENT)refresh()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+})();
+</script>
+
+<script id="ecom-intel-shipper-advice-manual">
+(()=> {
+ const API='https://br-flat-sky-biupmg62-adviceapi.compute.c-5.ap-southeast-1.aws.neon.tech/';
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const fmt=v=>v?new Date(v).toLocaleString('en-PK',{dateStyle:'medium',timeStyle:'short'}):'—';
+ let logs=[];
+ async function call(method='GET',body){
+  const token=await window.ecomIntelGetAdviceToken?.();
+  if(!token)throw new Error('Secure session token unavailable. Please sign out and sign in again.');
+  const r=await fetch(API,{method,headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||'Could not connect to advice log.');return d;
+ }
+ function calc(){
+  const now=Date.now();let met=0,breached=0,eligible=0;
+  for(const x of logs){const req=new Date(x.advice_requested_at).getTime(),end=x.advice_resolved_at?new Date(x.advice_resolved_at).getTime():now,hrs=(end-req)/3600000,target=Number(x.target_sla_hours||24);if(!Number.isFinite(hrs)||hrs<0)continue;if(x.advice_resolved_at){eligible++;if(hrs<=target)met++;else breached++}else if(hrs>target){eligible++;breached++}}
+  return {met,breached,eligible,pct:eligible?met/eligible*100:null};
+ }
+ function updateKpi(){
+  const k=document.querySelector('#kpis .card:last-child');if(!k)return;
+  const v=k.querySelector('.kval'),s=k.querySelector('.sub');if(!v||!s)return;
+  const a=calc();v.textContent=a.pct===null?'N/A':a.pct.toFixed(1)+'%';
+  s.textContent=a.eligible?a.met+' met · '+a.breached+' breached · '+a.eligible+' eligible':'No eligible advice events yet';
+ }
+ function render(){
+  const body=document.getElementById('adviceLogBody');if(!body)return;
+  body.innerHTML=logs.length?logs.map(x=>{
+   const elapsed=Math.max(0,(Date.now()-new Date(x.advice_requested_at).getTime())/3600000),resolved=!!x.advice_resolved_at,breach=elapsed>Number(x.target_sla_hours);
+   const status=resolved?(breach?'Resolved · breached':'Resolved · met'):(breach?'Overdue · breached':'Open · within SLA');
+   return '<tr><td>'+esc(x.account_name)+'</td><td>'+esc(x.courier)+'</td><td><code>'+esc(x.tracking_id)+'</code></td><td>'+fmt(x.advice_requested_at)+'</td><td>'+fmt(x.advice_resolved_at)+'</td><td>'+Number(x.target_sla_hours)+'h</td><td><span class="v2-stage '+(breach?'returned':resolved?'healthy':'pending')+'">'+status+'</span></td><td>'+(resolved?'—':'<button type="button" class="v2-inspect" data-advice-resolve="'+esc(x.id)+'">Mark resolved</button>')+'</td></tr>';
+  }).join(''):'<tr><td colspan="8">No manual advice records yet. Add the first request above.</td></tr>';
+  updateKpi();
+ }
+ async function load(){const msg=document.getElementById('adviceMsg');try{const d=await call();logs=d.logs||[];render();if(msg)msg.textContent='Records are saved securely to your signed-in account.'}catch(e){if(msg)msg.textContent=e.message}}
+ function mount(){
+  if(document.getElementById('shipperAdviceManualPanel'))return;
+  const drawer=document.getElementById('v2DetailDrawer');if(!drawer)return;
+  const panel=document.createElement('section');panel.id='shipperAdviceManualPanel';panel.className='v2-panel';panel.style.marginTop='14px';
+  panel.innerHTML='<div class="v2-panel-head"><div><div class="v2-eyebrow">COURIER OPERATIONS / SLA AUDIT</div><h3>Shipper Advice — Manual Log</h3><p>Record each advice request and mark it resolved when the courier responds.</p></div><span class="v2-stage pending">24h default SLA</span></div>'+
+   '<form id="adviceManualForm" class="v2-table-controls" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;align-items:end;margin:12px 0">'+
+   '<label class="field">Account<input name="account_name" required placeholder="Darvaza / Discount / Others"></label>'+
+   '<label class="field">Courier<select name="courier" required><option value="POSTEX">PostEx</option><option value="DEX">DEX</option></select></label>'+
+   '<label class="field">Tracking ID<input name="tracking_id" required placeholder="Courier tracking ID"></label>'+
+   '<label class="field">Request date & time<input name="advice_requested_at" type="datetime-local" required></label>'+
+   '<label class="field">SLA target (hours)<input name="target_sla_hours" type="number" min="1" max="720" step="1" value="24" required></label>'+
+   '<label class="field">Requested by<input name="requested_by" placeholder="Optional name"></label>'+
+   '<button class="btn primary" type="submit">Save advice request</button></form>'+
+   '<div id="adviceMsg" class="v2-footnote" role="status">Loading your advice log…</div>'+
+   '<div class="tablewrap v2-table-wrap" style="margin-top:10px"><table><thead><tr><th>Account</th><th>Courier</th><th>Tracking ID</th><th>Requested</th><th>Resolved</th><th>Target</th><th>SLA status</th><th>Action</th></tr></thead><tbody id="adviceLogBody"><tr><td colspan="8">Loading…</td></tr></tbody></table></div>';
+  drawer.insertAdjacentElement('afterend',panel);
+  const dt=panel.querySelector('[name="advice_requested_at"]');dt.value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
+  panel.querySelector('#adviceManualForm').addEventListener('submit',async e=>{
+   e.preventDefault();const form=e.currentTarget,btn=form.querySelector('button[type="submit"]'),fd=new FormData(form);btn.disabled=true;btn.textContent='Saving…';
+   try{await call('POST',{account_name:fd.get('account_name'),courier:fd.get('courier'),tracking_id:fd.get('tracking_id'),advice_requested_at:new Date(fd.get('advice_requested_at')).toISOString(),target_sla_hours:Number(fd.get('target_sla_hours')),requested_by:fd.get('requested_by')});form.reset();dt.value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);form.querySelector('[name="target_sla_hours"]').value='24';await load();document.getElementById('adviceMsg').textContent='Advice request saved.'}catch(err){document.getElementById('adviceMsg').textContent=err.message}finally{btn.disabled=false;btn.textContent='Save advice request'}
+  });
+  panel.querySelector('#adviceLogBody').addEventListener('click',async e=>{const b=e.target.closest('[data-advice-resolve]');if(!b)return;b.disabled=true;b.textContent='Saving…';try{await call('PATCH',{id:b.dataset.adviceResolve,resolve:true});await load()}catch(err){document.getElementById('adviceMsg').textContent=err.message;b.disabled=false;b.textContent='Mark resolved'}});
+  load();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(mount,0),{once:true});else setTimeout(mount,0);
 })();
 </script>
 </body></html>
