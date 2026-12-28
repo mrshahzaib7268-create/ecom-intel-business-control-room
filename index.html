@@ -445,7 +445,72 @@ th{background:#1b1834;color:#a9a0c5;border-bottom-color:rgba(173,145,255,.12)}td
 .status-returned{color:#ff647c!important}
 .status-return-pending{color:#ff9aa5!important}
 .status-cancelled{color:#365bce!important}
-</style></head><body><div id="ecomLoadingOverlay" class="ecom-loading-overlay" role="status" aria-live="polite"><div class="ecom-loading-card"><span class="ecom-loading-spinner" aria-hidden="true"></span><div class="ecom-loading-copy"><strong id="ecomLoadingTitle">Restoring session</strong><span id="ecomLoadingMessage">Checking your secure session. Please wait…</span></div></div></div>
+</style>
+<style id="ecom-intel-cyber-control-room-v1">
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+:root{--bg:#06090f;--nav:#080d17;--surface:#0d1421;--surface2:#111b2b;--line:rgba(143,171,211,.15);--ink:#edf4ff;--muted:#8c9bb2;--accent:#56d8f4;--green:#35d39a;--amber:#f5c66b;--red:#ff647c;--violet:#a78bfa;color-scheme:dark}
+html,body{background:#06090f!important;color:var(--ink)!important}
+body{font-family:Inter,ui-sans-serif,system-ui,sans-serif!important;background:radial-gradient(ellipse 56% 36% at 76% -8%,rgba(36,111,180,.22),transparent 70%),radial-gradient(ellipse 40% 34% at 4% 90%,rgba(32,165,145,.10),transparent 72%),radial-gradient(ellipse 34% 30% at 100% 74%,rgba(119,71,205,.10),transparent 72%),#06090f!important;letter-spacing:0!important}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.17;background-image:linear-gradient(rgba(92,160,210,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(92,160,210,.045) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,#000 0%,transparent 88%)}
+body>*{position:relative}
+.side{background:linear-gradient(180deg,rgba(8,14,25,.98),rgba(6,10,18,.99))!important;border-right:1px solid rgba(103,155,202,.17)!important;box-shadow:14px 0 48px rgba(0,0,0,.32)!important;backdrop-filter:blur(18px)!important;transition:width .22s ease,transform .22s ease}
+.logo{color:#f3fbff!important;letter-spacing:.15em!important;text-shadow:0 0 24px rgba(86,216,244,.18)!important}.logo small{color:#8ba9bd!important;letter-spacing:.22em!important}
+.section{color:#5fc8e4!important;font-size:9px!important;letter-spacing:.2em!important;font-weight:900!important}
+.nav button{color:#a8b8cb!important;border:1px solid transparent!important;border-radius:10px!important;padding:11px 12px!important;font-size:12px!important;transition:all .18s ease!important}
+.nav button.active,.nav button:hover{background:linear-gradient(100deg,rgba(43,170,207,.17),rgba(93,91,190,.12))!important;border-color:rgba(86,216,244,.2)!important;color:#f4fbff!important;box-shadow:inset 3px 0 #56d8f4,0 7px 22px rgba(0,0,0,.12)!important}
+.foot{color:#7890a8!important;font-family:'JetBrains Mono',monospace!important;font-size:9px!important;letter-spacing:.025em}
+.main{background:transparent!important;min-height:100vh!important}
+.top{height:68px!important;background:rgba(7,12,22,.82)!important;border-bottom:1px solid var(--line)!important;color:var(--ink)!important;backdrop-filter:blur(22px)!important;padding:0 clamp(14px,2vw,30px)!important;box-shadow:0 8px 30px rgba(0,0,0,.14)!important}
+.top .small{color:#8294ad!important}.top b{color:#eaf5ff!important}
+.content{max-width:1900px!important;padding:22px clamp(13px,2vw,32px)!important;color:var(--ink)!important}
+.head h1{color:#f3f8ff!important;font-weight:850!important;letter-spacing:-.045em!important}.head p{color:#93a4bb!important}
+.card,.filters,.toolbar{background:linear-gradient(145deg,rgba(15,24,39,.96),rgba(10,17,29,.98))!important;border:1px solid var(--line)!important;border-radius:15px!important;color:var(--ink)!important;box-shadow:0 16px 42px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.018)!important}
+.card{padding:18px!important}.card:hover{border-color:rgba(86,216,244,.25)!important}
+.exec-hero{position:relative;overflow:hidden;padding:25px 27px!important;border:1px solid rgba(86,216,244,.2)!important;border-radius:18px!important;background:radial-gradient(ellipse at 82% 0%,rgba(42,185,211,.18),transparent 44%),radial-gradient(ellipse at 10% 100%,rgba(103,91,214,.14),transparent 48%),linear-gradient(125deg,#101d2e,#0a1220 76%)!important;box-shadow:0 18px 50px rgba(0,0,0,.3)!important}
+.exec-eyebrow{color:#62d9f1!important;font-family:'JetBrains Mono',monospace!important;font-size:9px!important;letter-spacing:.2em!important}
+.exec-hero h1{color:#f2f8ff!important;font-size:clamp(25px,2.3vw,34px)!important}.exec-hero p{color:#9aacc1!important}
+.exec-hero-meta{border-color:rgba(86,216,244,.22)!important;background:rgba(5,13,23,.52)!important;color:#c8e5f1!important;font-family:'JetBrains Mono',monospace!important}
+.exec-live-dot{background:#35d39a!important;box-shadow:0 0 0 4px rgba(53,211,154,.12),0 0 16px rgba(53,211,154,.55)!important}
+.exec-kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:13px!important;margin:14px 0 24px!important}
+.exec-kpis .card{min-height:126px!important;padding:18px!important;background:linear-gradient(145deg,#111e30,#0c1524)!important;border:1px solid rgba(132,168,209,.17)!important;border-radius:15px!important;box-shadow:0 12px 32px rgba(0,0,0,.22)!important}
+.exec-kpis .card:nth-child(1){border-top:2px solid #56d8f4!important}.exec-kpis .card:nth-child(2){border-top:2px solid #35d39a!important}.exec-kpis .card:nth-child(3){border-top:2px solid #f5c66b!important}.exec-kpis .card:nth-child(4){border-top:2px solid #ff647c!important}.exec-kpis .card:nth-child(n+5){border-top:2px solid #a78bfa!important}
+.exec-kpis .klabel{color:#9aacc2!important;font-size:10px!important;font-weight:750!important;letter-spacing:.035em}.exec-kpis .kval{color:#f4f9ff!important;font-size:clamp(24px,2.1vw,32px)!important;font-family:'JetBrains Mono',monospace!important;font-weight:700!important}.exec-kpis .sub{color:#8295ae!important}
+.exec-section-head h2{color:#eef7ff!important;font-size:17px!important}.exec-section-note{color:#8297b1!important}
+.exec-panel{background:linear-gradient(150deg,rgba(16,27,44,.97),rgba(10,17,30,.98))!important;border:1px solid rgba(132,168,209,.16)!important;border-radius:16px!important;box-shadow:0 12px 34px rgba(0,0,0,.22)!important}
+.exec-panel-head h3{color:#eff7ff!important}.exec-panel-head p{color:#8ea2ba!important}
+.exec-panel th,th{background:#111d2e!important;color:#91a8c2!important;border-bottom-color:rgba(140,170,208,.15)!important}
+.exec-panel td,td{color:#dbe8f7!important;border-bottom-color:rgba(140,170,208,.10)!important}
+.exec-panel tbody tr:hover,tbody tr:hover{background:rgba(73,177,210,.07)!important}
+.exec-status-stack,.exec-city-track,.track{background:#1a2a3d!important}.exec-city-track i{background:linear-gradient(90deg,#4ec9ed,#5dd9ae)!important}
+.exec-chart-chip{color:#8be9f5!important;background:rgba(47,177,207,.10)!important;border-color:rgba(86,216,244,.2)!important;font-family:'JetBrains Mono',monospace!important}
+.exec-footer-note{color:#7289a4!important}
+.field label{color:#91a6bf!important;font-size:9px!important;letter-spacing:.1em!important}
+input,select,textarea,.field input,.field select{background:#081321!important;color:#eaf5ff!important;border:1px solid rgba(130,165,205,.2)!important;border-radius:9px!important}
+input:focus,select:focus,textarea:focus{border-color:#56d8f4!important;box-shadow:0 0 0 3px rgba(86,216,244,.11)!important}
+.btn{background:#142237!important;color:#dceeff!important;border:1px solid rgba(132,168,209,.22)!important;border-radius:9px!important}
+.btn.primary{background:linear-gradient(110deg,#1f9dbb,#367fd0)!important;color:white!important;border-color:rgba(86,216,244,.45)!important;box-shadow:0 6px 20px rgba(39,151,194,.2)!important}
+.btn:hover{border-color:rgba(86,216,244,.48)!important;filter:brightness(1.1)!important}
+.tag,.pill{background:rgba(79,151,194,.12)!important;color:#b9d9ed!important;border:1px solid rgba(86,168,210,.18)!important}
+.tag.good,.good{background:rgba(53,211,154,.12)!important;color:#66e3b6!important}.tag.bad,.bad{background:rgba(255,100,124,.12)!important;color:#ff91a3!important}.tag.amber,.amber{background:rgba(245,198,107,.12)!important;color:#f7d68e!important}
+.note{background:rgba(52,127,176,.10)!important;border:1px solid rgba(86,168,210,.2)!important;color:#c0d9eb!important}
+.tablewrap{background:rgba(9,16,28,.6)!important;border:1px solid rgba(132,168,209,.14)!important;border-radius:12px!important}
+.status-number{font-family:'JetBrains Mono',monospace!important}
+.exec-chart-grid{grid-template-columns:1.35fr 1fr!important}
+.controlbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 14px;margin:0 0 15px;border:1px solid rgba(86,168,210,.18);border-radius:13px;background:linear-gradient(110deg,rgba(12,25,41,.94),rgba(10,17,30,.94));box-shadow:0 10px 28px rgba(0,0,0,.17)}
+.controlbar-group{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.controlbar-label{font:800 8px 'JetBrains Mono',monospace;letter-spacing:.13em;color:#7992ad}.controlbar button{cursor:pointer}.controlbar .quick{padding:7px 10px;font-size:10px}.controlbar .quick.active{background:rgba(48,177,207,.17)!important;border-color:rgba(86,216,244,.4)!important;color:#a9f0fa!important}
+.controlbar .clock{font:600 10px 'JetBrains Mono',monospace;color:#b8d5e7;white-space:nowrap}.controlbar input{width:180px;padding:8px 10px;font-size:10px}
+body.eibcr-sidebar-collapsed .side{width:76px!important;padding-left:10px!important;padding-right:10px!important}
+body.eibcr-sidebar-collapsed .main{margin-left:76px!important}
+body.eibcr-sidebar-collapsed .logo span,body.eibcr-sidebar-collapsed .logo small,body.eibcr-sidebar-collapsed .section,body.eibcr-sidebar-collapsed .nav button{font-size:0!important}
+body.eibcr-sidebar-collapsed .logo img{margin-bottom:12px!important}
+body.eibcr-sidebar-collapsed .nav button{height:42px!important;text-align:center!important;padding:8px!important}
+body.eibcr-sidebar-collapsed .foot{display:none!important}
+.sidebar-toggle{font-size:10px!important;padding:7px 9px!important}
+@media(max-width:1000px){.exec-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}.exec-chart-grid,.exec-health-grid,.exec-city-grid{grid-template-columns:1fr!important}.controlbar{align-items:flex-start}.controlbar input{width:150px}}
+@media(max-width:700px){.top{height:auto!important;min-height:60px!important;padding:9px 12px!important}.content{padding:14px 10px!important}.exec-hero{padding:18px!important}.exec-hero-meta{margin-top:10px}.exec-kpis{gap:9px!important}.exec-kpis .card{padding:13px!important;min-height:108px!important}.controlbar{padding:10px}.controlbar .clock{width:100%}}
+@media(prefers-reduced-motion:no-preference){.exec-panel,.exec-kpis .card{animation:eibcrRise .45s ease both}@keyframes eibcrRise{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
+</style>
+</head><body><div id="ecomLoadingOverlay" class="ecom-loading-overlay" role="status" aria-live="polite"><div class="ecom-loading-card"><span class="ecom-loading-spinner" aria-hidden="true"></span><div class="ecom-loading-copy"><strong id="ecomLoadingTitle">Restoring session</strong><span id="ecomLoadingMessage">Checking your secure session. Please wait…</span></div></div></div>
 <script>
 /* Restore the same visible workspace on browser refresh. */
 (()=>{try{const s=JSON.parse(sessionStorage.getItem('ecom_intel_reload_view_v1')||'null');if(s&&s.authenticated===true){document.documentElement.dataset.ecomReloadAuthenticated='1';}else{document.documentElement.dataset.ecomReloadAuthenticated='0';}}catch{document.documentElement.dataset.ecomReloadAuthenticated='0';}})();
@@ -823,5 +888,29 @@ submit.disabled=false;
 
 document.getElementById("authSwitch").hidden=true;
 document.getElementById("logoutBtn")?.addEventListener("click",async()=>{clearInterval(idleTimer);try{await window.ecomIntelClearUser?.()}finally{try{await auth.signOut()}finally{try{localStorage.removeItem(IDLE_KEY)}catch{}showGate();setMode("signin")}}});
+</script>
+
+<script id="ecom-intel-cyber-controls">
+(function(){
+ const boot=()=>{
+  const top=document.querySelector('.top'),content=document.querySelector('.content'),side=document.getElementById('side');
+  if(!top||!content||document.getElementById('eibcrControlbar'))return;
+  const bar=document.createElement('div');bar.id='eibcrControlbar';bar.className='controlbar';
+  bar.innerHTML='<div class="controlbar-group"><span class="controlbar-label">ACCOUNT</span><button class="btn quick active" data-account="All Accounts">ALL</button><button class="btn quick" data-account="Darvaza">DAR</button><button class="btn quick" data-account="Discount">DOF</button><span class="controlbar-label" style="margin-left:8px">RANGE</span><button class="btn quick" data-range="today">TODAY</button><button class="btn quick" data-range="7">7D</button><button class="btn quick" data-range="30">30D</button></div><div class="controlbar-group"><input id="eibcrGlobalSearch" type="search" placeholder="Search visible report rows…"><span class="clock" id="eibcrPktClock">PKT --:--:--</span></div>';
+  const filters=content.querySelector('.filters');if(filters)content.insertBefore(bar,filters);else content.prepend(bar);
+  const left=top.querySelector('.split');if(left){const toggle=document.createElement('button');toggle.className='btn sidebar-toggle';toggle.type='button';toggle.textContent='☰';toggle.title='Collapse sidebar';toggle.addEventListener('click',()=>document.body.classList.toggle('eibcr-sidebar-collapsed'));left.insertBefore(toggle,left.firstChild)}
+  const navMap={'Executive Overview':'Overview','Date-wise Performance':'Date-wise Analytics','City-wise Performance':'City Analytics','Courier Scorecard':'Courier Analytics','Account Performance':'Account Intelligence','Delivery Lead Time':'Delivery SLA','Pending & Ageing':'Pending & Ageing','Attempts & Failure Reasons':'Return & Discrepancy','Courier Reports':'Operational Reports','Product Performance':'Product Intelligence','Import Courier Reports':'Data Imports','Export & Management Reports':'Exports & Management'};
+  document.querySelectorAll('.nav button').forEach(b=>{const label=b.textContent.replace(/[▦▤⌖⇄◈◷⚑⇧⇩]/g,'').trim();if(navMap[label])b.textContent=label==='Executive Overview'?'⌂  Overview':'›  '+navMap[label]});
+  const foot=side?.querySelector('.foot');if(foot)foot.innerHTML='<b style="color:#62d9f1">LOCAL ANALYTICS ENGINE · v4.2</b><br>SYNC: IMPORTED SNAPSHOT<br>DEX + PostEx · Pakistan';
+  const hero=document.querySelector('.exec-hero');if(hero){const p=hero.querySelector('p');if(p)p.textContent='Courier intelligence, delivery health and operational exposure — powered by your imported reports.';const eyebrow=hero.querySelector('.exec-eyebrow');if(eyebrow)eyebrow.textContent='ECOM INTEL  /  CONTROL ROOM  /  PKT'}
+  const clock=document.getElementById('eibcrPktClock');const tick=()=>{if(clock)clock.textContent='PKT  '+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())};tick();setInterval(tick,1000);
+  const setRange=(days)=>{const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Karachi'}));const to=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);let from='';if(days!==null){const d=new Date(now);d.setDate(d.getDate()-(days===0?0:days-1));from=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}const a=document.getElementById('from'),z=document.getElementById('to');if(a)a.value=from;if(z)z.value=to;document.getElementById('apply')?.click()};
+  bar.querySelectorAll('[data-account]').forEach(btn=>btn.addEventListener('click',()=>{const sel=document.getElementById('accountFilter');if(sel)sel.value=btn.dataset.account;bar.querySelectorAll('[data-account]').forEach(x=>x.classList.toggle('active',x===btn));document.getElementById('apply')?.click()}));
+  bar.querySelectorAll('[data-range]').forEach(btn=>btn.addEventListener('click',()=>{bar.querySelectorAll('[data-range]').forEach(x=>x.classList.toggle('active',x===btn));setRange(btn.dataset.range==='today'?0:Number(btn.dataset.range))}));
+  const search=document.getElementById('eibcrGlobalSearch');if(search)search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();document.querySelectorAll('.page.active table tbody tr').forEach(tr=>{tr.hidden=!!q&&!tr.textContent.toLowerCase().includes(q)})});
+  const live=document.querySelector('.exec-hero-meta span:last-child');if(live&&live.textContent.trim()==='Awaiting import')live.textContent='AWAITING IMPORTED DATA';
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+})();
 </script>
 </body></html>
