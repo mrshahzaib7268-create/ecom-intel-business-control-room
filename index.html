@@ -714,7 +714,7 @@ function resetEcomUploadUi(message='Sign in to load private courier data.'){
  const processButton=$('process');
  if(processButton){processButton.disabled=false;processButton.textContent='Validate & import selected files';}
 }
-function clearEcomUserMemory(){ACTIVE_ECOM_USER_ID=null;DATA={DEX:[],PostEx:[]};resetEcomUploadUi();setDates();render()}
+async function clearEcomUserMemory(){try{if(ecomUserDataKey())await clearEcomData()}finally{ACTIVE_ECOM_USER_ID=null;DATA={DEX:[],PostEx:[]};resetEcomUploadUi('Signed out. Saved DEX/PostEx data was cleared; upload fresh reports after signing in.');setDates();render()}}
 async function clearEcomData(){const key=ecomUserDataKey();if(!key)throw new Error('No signed-in account.');const db=await openEcomDB();return new Promise((resolve,reject)=>{const tx=db.transaction(ECOM_DB_STORE,'readwrite');tx.objectStore(ECOM_DB_STORE).delete(key);tx.oncomplete=()=>{db.close();resolve(true)};tx.onerror=()=>{const e=tx.error;db.close();reject(e||new Error('Could not clear saved data.'))}})}
 window.ecomIntelActivateUser=async id=>restoreEcomData(id);
 window.ecomIntelClearUser=()=>clearEcomUserMemory();
@@ -773,7 +773,7 @@ function showGate(){gate.hidden=false;document.body.style.overflow="hidden"}
 function setMode(next){mode="signin";next="signin";err.classList.remove("show","success");const forgot=mode==="forgot",reset=mode==="reset";document.getElementById("authNameWrap").hidden=true;document.getElementById("authEmailWrap").hidden=reset;document.getElementById("authEmail").required=!reset;document.getElementById("authPasswordWrap").hidden=forgot;document.getElementById("authPassword").required=!forgot;document.getElementById("authPassword").autocomplete=reset?"new-password":"current-password";document.getElementById("authHeading").textContent=reset?"Set a new password":forgot?"Reset your password":"Welcome back";document.getElementById("authSub").textContent=reset?"Choose a new password for your ECOM INTEL account.":forgot?"Enter your account email and we’ll send you a secure password reset link.":"Sign in to access your ECOM INTEL workspace.";submit.textContent=reset?"Update password":forgot?"Send reset link":"Sign in securely";document.getElementById("authSwitch").hidden=true}
 function readLastTouch(){try{return Number(localStorage.getItem(IDLE_KEY))||0}catch{return 0}}
 function saveLastTouch(){lastTouch=Date.now();try{localStorage.setItem(IDLE_KEY,String(lastTouch))}catch{}}
-async function expireForIdle(){if(idleSigningOut||!auth)return;idleSigningOut=true;clearInterval(idleTimer);try{await auth.signOut()}catch(e){}try{localStorage.removeItem(IDLE_KEY)}catch{}window.ecomIntelClearUser?.();showGate();setMode("signin");showError("You were signed out after 30 minutes of inactivity. Please sign in again.");idleSigningOut=false}
+async function expireForIdle(){if(idleSigningOut||!auth)return;idleSigningOut=true;clearInterval(idleTimer);try{await auth.signOut()}catch(e){}try{localStorage.removeItem(IDLE_KEY)}catch{}await window.ecomIntelClearUser?.();showGate();setMode("signin");showError("You were signed out after 30 minutes of inactivity. Please sign in again.");idleSigningOut=false}
 function checkIdle(){if(gate.hidden&&Date.now()-Math.max(lastTouch,readLastTouch())>=IDLE_LIMIT)expireForIdle()}
 function startIdleTimer(){clearInterval(idleTimer);if(gate.hidden){if(!readLastTouch())saveLastTouch();idleTimer=setInterval(checkIdle,15000)}}
 function recordActivity(){if(gate.hidden){saveLastTouch()}}
@@ -812,7 +812,7 @@ try{
 
  const session=await getVerifiedSession();
  showAdminAccess(session?.user||null);
- if(session?.user){try{await window.ecomIntelActivateUser(session.user.id||session.user.userId)}catch(dataError){console.warn('Private data restore failed:',dataError)}}else{window.ecomIntelClearUser?.()}
+ if(session?.user){try{await window.ecomIntelActivateUser(session.user.id||session.user.userId)}catch(dataError){console.warn('Private data restore failed:',dataError)}}else{await window.ecomIntelClearUser?.()}
 
  const resetToken=new URLSearchParams(window.location.search).get("token");
  if(resetToken){showGate();setMode("reset")}else if(session?.user){const previous=readLastTouch();if(previous&&Date.now()-previous>=IDLE_LIMIT){await expireForIdle()}else{if(!previous)saveLastTouch();hideGate();startIdleTimer()}}else{showGate();setMode("signin")}
@@ -822,6 +822,6 @@ submit.disabled=false;
 ["pointerdown","keydown","touchstart","mousemove","wheel"].forEach(ev=>window.addEventListener(ev,recordActivity,{passive:true}));
 
 document.getElementById("authSwitch").hidden=true;
-document.getElementById("logoutBtn")?.addEventListener("click",async()=>{clearInterval(idleTimer);try{await auth.signOut()}finally{try{localStorage.removeItem(IDLE_KEY)}catch{}window.ecomIntelClearUser?.();showGate();setMode("signin")}});
+document.getElementById("logoutBtn")?.addEventListener("click",async()=>{clearInterval(idleTimer);try{await window.ecomIntelClearUser?.()}finally{try{await auth.signOut()}finally{try{localStorage.removeItem(IDLE_KEY)}catch{}showGate();setMode("signin")}}});
 </script>
 </body></html>
